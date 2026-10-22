@@ -41,3 +41,9 @@ ENV/
 .DS_Store
 Thumbs.db
 .Rproj.user
+
+# Annotation local data / environment
+annotation/data/
+annotation/.venv/
+annotation/__pycache__/
+annotation/.ipynb_checkpoints/
