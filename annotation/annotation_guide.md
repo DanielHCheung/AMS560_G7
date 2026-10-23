@@ -416,6 +416,42 @@ The guide should be updated when a **recurring** ambiguity appears. A single unu
 
 ---
 
+
+## 8.1 Annotator Independence and LLM Use
+
+Human annotators should assign labels **independently** before seeing each other's decisions.
+
+Inter-annotator agreement should be calculated from the human labels **before adjudication** and before consulting an LLM.
+
+An LLM may be used as a supplemental reviewer to:
+- surface difficult or inconsistent cases;
+- explain why a context may fit one label rather than another;
+- assist during adjudication.
+
+The LLM should **not** replace the two independent human annotations or be included as a human annotator when reporting inter-annotator agreement.
+
+For disagreements, the preferred process is:
+1. compare the two human labels;
+2. discuss the relevant rule in this guide;
+3. optionally consult the LLM as supporting evidence;
+4. record one adjudicated gold label.
+
+---
+
+## 8.2 Representative and Targeted Samples
+
+The larger annotation set contains both representative/randomly sampled contexts and a targeted subset enriched for difficult or potentially rare citation relations.
+
+Targeting is a **sampling strategy only**. It does not determine the gold label.
+
+Because targeted enrichment can change the apparent class distribution, the final evaluation should distinguish between:
+- the representative portion, which is more appropriate for estimating performance on naturally sampled contexts; and
+- the targeted portion, which is useful for stress-testing rare or difficult cases.
+
+Do not interpret the class proportions of the combined annotation set as the natural prevalence of Reliance, Mention, Critique, or Unclear in the full dataset.
+
+---
+
 # 9. Scope of the Labels
 
 These labels describe the **citation relationship expressed in the available context**.
@@ -432,6 +468,16 @@ The final system may aggregate context-level classifications into citation-edge 
 ---
 
 # 10. Revision History
+
+## v0.3
+
+Finalized after pilot review and preparation of the larger annotation set.
+
+Changes:
+- clarified that human annotators label independently before adjudication;
+- specified that inter-annotator agreement is computed from human labels before LLM review;
+- defined the LLM as a supplemental reviewer rather than a replacement annotator;
+- clarified how the representative and targeted annotation subsets should be interpreted during evaluation.
 
 ## v0.2
 
