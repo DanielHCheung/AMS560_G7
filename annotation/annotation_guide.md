@@ -15,6 +15,10 @@ The primary labels are:
 
 The annotation unit is one citation-context occurrence associated with a `citation_id`.
 
+The gold annotation set is sampled from **citation relationships that participate in retracted-ancestry paths**, because these are the edges whose semantic labels can affect the system's context-aware ancestry mode.
+
+Sampling is performed at the `citation_id` level so that each sampled item represents a distinct citation relationship. One context sentence is then selected for annotation from that citation relationship.
+
 This task classifies the **relationship expressed in the context**, not whether the cited work is scientifically correct, retracted, trustworthy, or important.
 
 ---
@@ -32,7 +36,9 @@ Annotators should **not** use the following fields to determine the gold label:
 
 - Semantic Scholar `intents`;
 - `is_influential`;
-- retraction status;
+- retraction status or retraction severity;
+- `edge_role`;
+- whether the item came from the representative or targeted sampling stratum;
 - citation count;
 - any model prediction.
 
@@ -438,17 +444,47 @@ For disagreements, the preferred process is:
 
 ---
 
-## 8.2 Representative and Targeted Samples
+## 8.2 Ancestry-Relevant Sampling
 
-The larger annotation set contains both representative/randomly sampled contexts and a targeted subset enriched for difficult or potentially rare citation relations.
+The final annotation set is sampled from citation relationships that occur on **retracted-ancestry paths**, rather than from the entire citation corpus.
+
+The annotation set contains:
+
+- a **representative subset** sampled from the ancestry-relevant citation-edge population; and
+- a **targeted subset** enriched for difficult or potentially rare citation relations, including contexts containing contrast, disagreement, limitation, or negative-result language.
+
+Sampling is performed at the `citation_id` level. Each sampled `citation_id` contributes one context sentence to the gold annotation set.
 
 Targeting is a **sampling strategy only**. It does not determine the gold label.
 
-Because targeted enrichment can change the apparent class distribution, the final evaluation should distinguish between:
-- the representative portion, which is more appropriate for estimating performance on naturally sampled contexts; and
-- the targeted portion, which is useful for stress-testing rare or difficult cases.
+Annotators should not be shown:
+- `edge_role`;
+- retraction severity;
+- sampling stratum;
+- targeting cues.
 
-Do not interpret the class proportions of the combined annotation set as the natural prevalence of Reliance, Mention, Critique, or Unclear in the full dataset.
+These fields are retained separately for downstream analysis.
+
+Because targeted enrichment changes the apparent class distribution, the final evaluation should distinguish between:
+
+- the **representative subset**, which is more appropriate for estimating performance on naturally occurring ancestry-relevant contexts; and
+- the **targeted subset**, which is useful for stress-testing rare or difficult cases.
+
+Do not interpret the class proportions of the combined annotation set as the natural prevalence of Reliance, Mention, Critique, or Unclear in the full citation corpus.
+
+---
+
+## 8.3 Context Labels vs. Edge Labels
+
+Manual annotation is performed at the **context level**.
+
+A single `citation_id` can have multiple context sentences in the full ancestry dataset. Different contexts belonging to the same citation relationship may express different functions.
+
+Therefore, the annotation label assigned to one context should not automatically be treated as the final label for the entire citation edge.
+
+After the context classifier is evaluated and applied to all relevant contexts, multiple context-level predictions for the same `citation_id` may be combined into an **edge-level classification** using a separate aggregation rule.
+
+That aggregation rule belongs to the downstream semantic/path-reasoning stage and should be documented separately from this annotation guide.
 
 ---
 
@@ -468,6 +504,17 @@ The final system may aggregate context-level classifications into citation-edge 
 ---
 
 # 10. Revision History
+
+## v0.4
+
+Updated after narrowing the annotation scope to citation relationships that participate in retracted-ancestry paths.
+
+Changes:
+- defined the ancestry-relevant sampling frame;
+- clarified that sampling is performed at the `citation_id` level with one context selected per sampled citation relationship;
+- specified that `edge_role`, retraction severity, sampling stratum, and targeting cues are hidden from annotators;
+- clarified the difference between context-level annotation and later edge-level aggregation;
+- retained the existing Reliance / Mention / Critique / Unclear label definitions.
 
 ## v0.3
 
