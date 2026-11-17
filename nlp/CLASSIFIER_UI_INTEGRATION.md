@@ -28,31 +28,19 @@ The classifier is used only for citation relationships that can affect a two-hop
 
 ## 2. Current development design
 
-The project separates **model-development labels** from **final human evaluation labels**.
+The classifier currently uses **Matt's completed 600-item human annotation file** (`annotation/annotation_set_600_MT.csv`) as its supervised label source.
 
-### Gemini Flash pseudo-labels
+To avoid using every labeled example during development, `prepare_matt_training_data.py` creates a fixed, stratified split with seed `560`:
 
-The completed Gemini Flash annotation pass is used as pseudo-labeled development data for:
+- **390 training examples**;
+- **60 validation examples** used for model development;
+- **150 reserved holdout examples** that are not used for training or model selection.
 
-- TF-IDF + logistic-regression baseline training;
-- lightweight transformer training; and
-- model-development validation.
+All 600 rows have unique `citation_id` values, so the splits are citation-disjoint. The reserved holdout should remain untouched until Mahin finishes independent annotation and the team adjudicates disagreements. Final model metrics should then be computed on the adjudicated labels for those reserved holdout IDs.
 
-### Human gold set
+Matt's current label distribution is 452 Mention, 118 Reliance, 19 Critique, and 11 Unclear / Insufficient Context. The training code therefore uses class balancing.
 
-The 600-item human annotation set is reserved for final evaluation. Every `citation_id` represented in that 600-item set is excluded from Gemini-based training, including any additional context rows that belong to the same citation relationship.
-
-In the current dataset:
-
-- ancestry-relevant context rows: **8,210**;
-- human-reserved citation IDs: **600**;
-- ancestry context rows belonging to those IDs: **1,588**;
-- remaining development rows: **6,622**;
-- remaining development citation IDs: **3,502**.
-
-The final human-gold set will be created after both annotators finish, agreement is measured, and disagreements are adjudicated.
-
----
+The older Gemini annotation path is optional and is not the default training source for the classifier.
 
 ## 3. Relevant NLP files
 
@@ -61,7 +49,8 @@ nlp/
 ├── README.md
 ├── CLASSIFIER_UI_INTEGRATION.md     # this document
 ├── common.py
-├── prepare_gemini_training_data.py
+├── prepare_matt_training_data.py
+├── prepare_gemini_training_data.py     # optional comparison path
 ├── train_baseline.py
 ├── train_transformer.py
 ├── compare_annotators.py
@@ -73,11 +62,10 @@ nlp/
 ### Development-data preparation
 
 ```bash
-python nlp/prepare_gemini_training_data.py \
-  --gemini-labels PATH_TO_GEMINI_ANNOTATED_CSV
+python nlp/prepare_matt_training_data.py
 ```
 
-This removes all human-reserved citation IDs and creates citation-disjoint train and validation splits.
+This creates reproducible Matt-labeled training, validation, and reserved holdout splits. The holdout is not used during model development.
 
 ### Baseline
 
@@ -94,7 +82,7 @@ pip install -r nlp/requirements.txt
 python nlp/train_transformer.py
 ```
 
-The default model is `distilbert-base-uncased` with class-weighted cross-entropy.
+The default model is `distilbert-base-uncased` with class-weighted cross-entropy, trained on Matt's training split and selected on Matt's validation split.
 
 ### Full ancestry inference
 
@@ -359,7 +347,7 @@ Avoid changing Meet's database schema or optimized queries merely to accommodate
 - final human-gold annotations;
 - inter-annotator agreement;
 - final precision/recall/F1;
-- final classifier-vs-Gemini comparison;
+- any optional classifier-vs-Gemini comparison;
 - final production label distribution after the selected classifier replaces earlier labels.
 
 ---

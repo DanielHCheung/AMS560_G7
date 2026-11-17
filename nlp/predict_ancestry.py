@@ -75,7 +75,7 @@ def main():
     repo = here.parent
     ap = argparse.ArgumentParser()
     ap.add_argument("--input", type=Path, default=repo / "annotation" / "ancestry_edges.csv")
-    ap.add_argument("--model-dir", type=Path, default=here / "artifacts" / "distilbert_gemini")
+    ap.add_argument("--model-dir", type=Path, default=here / "artifacts" / "distilbert_matt")
     ap.add_argument("--row-output", type=Path, default=here / "artifacts" / "ancestry_context_predictions.csv")
     ap.add_argument("--edge-output", type=Path, default=here / "artifacts" / "ancestry_edge_predictions.csv")
     ap.add_argument("--batch-size", type=int, default=64)

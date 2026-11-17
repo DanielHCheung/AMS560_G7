@@ -45,7 +45,7 @@ def main() -> None:
     here = Path(__file__).resolve().parent
     ap = argparse.ArgumentParser()
     ap.add_argument("--gold", type=Path, required=True, help="Final adjudicated human-gold CSV.")
-    ap.add_argument("--model-dir", type=Path, default=here / "artifacts" / "distilbert_gemini")
+    ap.add_argument("--model-dir", type=Path, default=here / "artifacts" / "distilbert_matt")
     ap.add_argument("--output-dir", type=Path, default=here / "artifacts" / "human_gold_evaluation")
     ap.add_argument("--batch-size", type=int, default=64)
     ap.add_argument("--max-length", type=int, default=256)

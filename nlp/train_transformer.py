@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Fine-tune DistilBERT on leakage-safe Gemini Flash pseudo-labels.
+"""Fine-tune DistilBERT on Matt's completed human annotations.
 
-Human-gold citation IDs are excluded upstream by prepare_gemini_training_data.py.
-The validation split is also citation-group disjoint from training. Final model
-quality must later be measured on the independently adjudicated human gold set.
+The default train/validation files are created by prepare_matt_training_data.py.
+A separate Matt-labeled holdout split is intentionally not used during training
+or model selection so those IDs can later support adjudicated human evaluation.
 """
 
 from __future__ import annotations
@@ -73,10 +73,10 @@ def evaluate(model, loader, device):
 def main() -> None:
     here = Path(__file__).resolve().parent
     ap = argparse.ArgumentParser()
-    ap.add_argument("--train", type=Path, default=here / "data" / "gemini_train.csv")
-    ap.add_argument("--validation", type=Path, default=here / "data" / "gemini_validation.csv")
+    ap.add_argument("--train", type=Path, default=here / "data" / "matt_train.csv")
+    ap.add_argument("--validation", type=Path, default=here / "data" / "matt_validation.csv")
     ap.add_argument("--model-name", default="distilbert-base-uncased")
-    ap.add_argument("--output-dir", type=Path, default=here / "artifacts" / "distilbert_gemini")
+    ap.add_argument("--output-dir", type=Path, default=here / "artifacts" / "distilbert_matt")
     ap.add_argument("--epochs", type=int, default=5)
     ap.add_argument("--batch-size", type=int, default=16)
     ap.add_argument("--learning-rate", type=float, default=2e-5)
@@ -88,8 +88,7 @@ def main() -> None:
     for path in (args.train, args.validation):
         if not path.exists():
             raise FileNotFoundError(
-                f"Missing {path}. Run `python nlp/prepare_gemini_training_data.py "
-                "--gemini-labels PATH_TO_GEMINI_CSV` first."
+                f"Missing {path}. Run `python nlp/prepare_matt_training_data.py` first."
             )
 
     seed_everything(args.seed)
@@ -136,7 +135,7 @@ def main() -> None:
     best_f1 = -1.0
 
     print(f"Device: {device}")
-    print(f"Gemini train rows: {len(train_df):,}; validation rows: {len(val_df):,}")
+    print(f"Matt train rows: {len(train_df):,}; validation rows: {len(val_df):,}")
     print("Train label counts:")
     print(train_df["label"].value_counts().reindex(LABELS, fill_value=0).to_string())
 
@@ -160,7 +159,7 @@ def main() -> None:
         macro_f1 = f1_score(y, pred, labels=list(range(len(LABELS))), average="macro", zero_division=0)
         print(
             f"Epoch {epoch}: train_loss={running / max(1, len(train_loader)):.4f} "
-            f"gemini_validation_macro_f1={macro_f1:.4f}"
+            f"matt_validation_macro_f1={macro_f1:.4f}"
         )
 
         if macro_f1 > best_f1:
@@ -175,32 +174,33 @@ def main() -> None:
 
     report = classification_report(true_labels, pred_labels, labels=LABELS, output_dict=True, zero_division=0)
     matrix = confusion_matrix(true_labels, pred_labels, labels=LABELS)
-    print("\nBest-checkpoint report against Gemini validation pseudo-labels:")
+    print("\nBest-checkpoint report against Matt validation labels:")
     print(classification_report(true_labels, pred_labels, labels=LABELS, zero_division=0))
-    print("Confusion matrix (rows=Gemini label, cols=prediction):")
+    print("Confusion matrix (rows=Matt label, cols=prediction):")
     print(pd.DataFrame(matrix, index=LABELS, columns=LABELS))
 
     out = val_df.copy()
-    out["true_pseudo_label"] = true_labels
+    out["true_label"] = true_labels
     out["predicted_label"] = pred_labels
     out["prediction_confidence"] = conf
-    out.to_csv(args.output_dir / "gemini_validation_predictions.csv", index=False)
+    out.to_csv(args.output_dir / "matt_validation_predictions.csv", index=False)
 
     with (args.output_dir / "metrics.json").open("w", encoding="utf-8") as f:
         json.dump(
             {
-                "best_gemini_validation_macro_f1": float(best_f1),
+                "best_matt_validation_macro_f1": float(best_f1),
                 "classification_report": report,
                 "labels": LABELS,
-                "training_source": "Gemini Flash pseudo-labels with all human-gold citation IDs excluded",
-                "final_human_gold_evaluation_complete": False,
+                "training_source": "Matt completed human annotations; training and validation subsets only",
+                "reserved_matt_holdout_used_for_training": False,
+                "final_adjudicated_human_evaluation_complete": False,
             },
             f,
             indent=2,
         )
 
     print(f"\nSaved best model and development metrics to {args.output_dir}")
-    print("IMPORTANT: Gemini-validation performance is development performance, not human-gold performance.")
+    print("IMPORTANT: Matt-validation performance is development performance, not final adjudicated holdout performance.")
 
 
 if __name__ == "__main__":

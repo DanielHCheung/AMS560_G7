@@ -41,7 +41,7 @@ def main():
     repo = here.parent
     ap = argparse.ArgumentParser()
     ap.add_argument("--input", type=Path, default=repo / "annotation" / "ancestry_edges.csv")
-    ap.add_argument("--model", type=Path, default=here / "artifacts" / "tfidf_logreg_gemini.joblib")
+    ap.add_argument("--model", type=Path, default=here / "artifacts" / "tfidf_logreg_matt.joblib")
     ap.add_argument("--row-output", type=Path, default=here / "artifacts" / "baseline_ancestry_context_predictions.csv")
     ap.add_argument("--edge-output", type=Path, default=here / "artifacts" / "baseline_ancestry_edge_predictions.csv")
     args = ap.parse_args()

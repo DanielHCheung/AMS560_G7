@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Train the TF-IDF + logistic-regression baseline on Gemini pseudo-labels.
+"""Train the TF-IDF + logistic-regression baseline on Matt's annotations.
 
-By default this consumes the leakage-safe train/validation files produced by
-prepare_gemini_training_data.py. The 600 human-gold citation IDs are therefore
-never used for model development.
+By default this consumes the reproducible train/validation files produced by
+prepare_matt_training_data.py. A separate Matt-labeled holdout split is kept
+out of model development for later adjudicated human evaluation.
 """
 
 from __future__ import annotations
@@ -25,13 +25,13 @@ def main() -> None:
     here = Path(__file__).resolve().parent
 
     ap = argparse.ArgumentParser()
-    ap.add_argument("--train", type=Path, default=here / "data" / "gemini_train.csv")
-    ap.add_argument("--validation", type=Path, default=here / "data" / "gemini_validation.csv")
-    ap.add_argument("--output", type=Path, default=here / "artifacts" / "tfidf_logreg_gemini.joblib")
+    ap.add_argument("--train", type=Path, default=here / "data" / "matt_train.csv")
+    ap.add_argument("--validation", type=Path, default=here / "data" / "matt_validation.csv")
+    ap.add_argument("--output", type=Path, default=here / "artifacts" / "tfidf_logreg_matt.joblib")
     ap.add_argument(
         "--validation-predictions",
         type=Path,
-        default=here / "artifacts" / "baseline_gemini_validation_predictions.csv",
+        default=here / "artifacts" / "baseline_matt_validation_predictions.csv",
     )
     ap.add_argument("--seed", type=int, default=560)
     args = ap.parse_args()
@@ -39,8 +39,7 @@ def main() -> None:
     for path in (args.train, args.validation):
         if not path.exists():
             raise FileNotFoundError(
-                f"Missing {path}. Run `python nlp/prepare_gemini_training_data.py "
-                "--gemini-labels PATH_TO_GEMINI_CSV` first."
+                f"Missing {path}. Run `python nlp/prepare_matt_training_data.py` first."
             )
 
     train_df = load_labeled_csv(args.train)
@@ -82,12 +81,12 @@ def main() -> None:
     proba = clf.predict_proba(val_df["model_text"])
     macro_f1 = f1_score(val_df["label"], pred, labels=LABELS, average="macro", zero_division=0)
 
-    print(f"Gemini pseudo-labeled train rows: {len(train_df):,}")
-    print(f"Gemini pseudo-labeled validation rows: {len(val_df):,}")
-    print(f"Validation macro-F1 against Gemini pseudo-labels: {macro_f1:.4f}")
-    print("\nClassification report (development only; Gemini is not human gold):")
+    print(f"Matt-labeled train rows: {len(train_df):,}")
+    print(f"Matt-labeled validation rows: {len(val_df):,}")
+    print(f"Validation macro-F1 against Matt labels: {macro_f1:.4f}")
+    print("\nClassification report (development split; Matt labels):")
     print(classification_report(val_df["label"], pred, labels=LABELS, zero_division=0))
-    print("Confusion matrix (rows=Gemini label, cols=prediction):")
+    print("Confusion matrix (rows=Matt label, cols=prediction):")
     print(pd.DataFrame(confusion_matrix(val_df["label"], pred, labels=LABELS), index=LABELS, columns=LABELS))
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -103,7 +102,7 @@ def main() -> None:
 
     print(f"\nSaved model: {args.output}")
     print(f"Saved validation predictions: {args.validation_predictions}")
-    print("IMPORTANT: This score measures imitation of Gemini labels, not final human-gold performance.")
+    print("IMPORTANT: This is development performance. Do not treat it as final adjudicated human-gold performance.")
 
 
 if __name__ == "__main__":
