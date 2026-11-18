@@ -47,3 +47,10 @@ annotation/data/
 annotation/.venv/
 annotation/__pycache__/
 annotation/.ipynb_checkpoints/
+
+# NLP model artifacts / checkpoints
+nlp/artifacts/
+__pycache__/
+
+# NLP generated train/validation/holdout splits
+nlp/data/

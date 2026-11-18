@@ -1,0 +1,601 @@
+annotation_id,gemini_label,gemini_confidence,gemini_reason,gemini_model,prompt_version
+ANN-0001,Reliance,High,The citation is used to support a specific factual claim regarding the methylation status of CpGIs and scattered CpGs.,gemini-3.6-flash,ams560-citation-v1
+ANN-0002,Reliance,High,The citation is used to support a specific factual claim regarding human protein-coding genes.,gemini-3.6-flash,ams560-citation-v1
+ANN-0003,Reliance,High,The citation supports a specific factual claim regarding the cited authors' findings on EphA2 siRNA reducing tumor growth and metastasis.,gemini-3.6-flash,ams560-citation-v1
+ANN-0004,Reliance,High,The citation context relies on the cited work to support a specific factual claim regarding SIRT1 and SIRT2 expression levels in tumor tissue.,gemini-3.6-flash,ams560-citation-v1
+ANN-0005,Reliance,High,The citation is used to support a specific factual claim regarding biological processes and dysregulation associated with Amyloid-beta.,gemini-3.6-flash,ams560-citation-v1
+ANN-0006,Reliance,High,"The citation is used to support a specific factual claim regarding dietary-induced ER stress, chaperone protein downregulation, and BBB disintegration.",gemini-3.6-flash,ams560-citation-v1
+ANN-0007,Reliance,High,The citation context uses specific quantitative findings from the cited study to make a substantive comparison with current results.,gemini-3.6-flash,ams560-citation-v1
+ANN-0008,Reliance,High,The citation is used to support a specific factual claim that secreted vesicles play important roles in immune signaling.,gemini-3.6-flash,ams560-citation-v1
+ANN-0009,Unclear / Insufficient Context,High,"The citation context is fragmentary and incomplete, lacking sufficient text to interpret the relationship.",gemini-3.6-flash,ams560-citation-v1
+ANN-0010,Reliance,High,The citation supports a specific factual claim regarding the typical antiproliferative and proapoptotic nature of wild-type p53.,gemini-3.6-flash,ams560-citation-v1
+ANN-0011,Reliance,High,The citation is used to support a specific claim that inhibiting PI3K/Akt signaling represents a promising anti-cancer strategy.,gemini-3.6-flash,ams560-citation-v1
+ANN-0012,Reliance,High,The citation is used to support a specific factual claim regarding the phenotype of SIRT1-related mouse models.,gemini-3.6-flash,ams560-citation-v1
+ANN-0013,Reliance,High,The cited work is part of a group of references supporting a specific factual claim about histone modifications regulating HIV-1 LTR transcription factor binding.,gemini-3.6-flash,ams560-citation-v1
+ANN-0014,Reliance,High,The citation is used to support a specific explanatory claim regarding how miR200b regulates apoptosis across different cell types.,gemini-3.6-flash,ams560-citation-v1
+ANN-0015,Reliance,High,The citation is used to support a specific factual claim about the findings of the cited study.,gemini-3.6-flash,ams560-citation-v1
+ANN-0016,Reliance,High,The citation is used to support a specific factual claim regarding developmental anomalies linked to miRNA dysfunction.,gemini-3.6-flash,ams560-citation-v1
+ANN-0017,Reliance,High,The citation supports a specific factual claim regarding how Wnt and AKT inhibit GSK-3β to stabilize Snail1.,gemini-3.6-flash,ams560-citation-v1
+ANN-0018,Unclear / Insufficient Context,High,The citation context sentence contains no citation marker or reference to the cited paper.,gemini-3.6-flash,ams560-citation-v1
+ANN-0019,Reliance,High,The citation is used to support specific factual claims regarding p27 suppression and c-KIT down-regulation in thyroid carcinoma.,gemini-3.6-flash,ams560-citation-v1
+ANN-0020,Reliance,High,The citation directly supports the specific factual claim that raptor is a major downstream target of AMPK.,gemini-3.6-flash,ams560-citation-v1
+ANN-0021,Reliance,High,The citation supports a specific factual claim regarding the tissue-specific expression of nestin.,gemini-3.6-flash,ams560-citation-v1
+ANN-0022,Reliance,High,The cited study is used to support a specific factual finding regarding E-cadherin downregulation and patient survival in endometrial carcinoma.,gemini-3.6-flash,ams560-citation-v1
+ANN-0023,Reliance,High,The citation supports a specific factual claim regarding HO-1's ability to decrease ROS by increasing glutathione and extracellular superoxide dismutase levels.,gemini-3.6-flash,ams560-citation-v1
+ANN-0024,Reliance,High,The citation is used to indicate that the method for counting and averaging GFP-LC3 puncta was adopted from prior established procedures.,gemini-3.6-flash,ams560-citation-v1
+ANN-0025,Reliance,High,The citation supports a specific factual claim regarding Notch1 overexpression inducing EMT and CSC phenotype in pancreatic cells.,gemini-3.6-flash,ams560-citation-v1
+ANN-0026,Reliance,High,The citation supports a specific factual claim that signal amplitude reaches an asymptotic limit corresponding to behavioral estimates of working memory capacity.,gemini-3.6-flash,ams560-citation-v1
+ANN-0027,Reliance,High,The citation directly supports a specific factual claim about how Smurf1 and Smurf2 were originally identified.,gemini-3.6-flash,ams560-citation-v1
+ANN-0028,Reliance,High,The citation supports a specific factual claim regarding how miRNAs regulate human cancer progression by binding to the 3'UTR of target mRNAs.,gemini-3.6-flash,ams560-citation-v1
+ANN-0029,Reliance,High, The cited paper supports a specific factual claim describing TOPLESS as a transcriptional corepressor functioning during embryogenesis in an auxin-dependent manner.,gemini-3.6-flash,ams560-citation-v1
+ANN-0030,Reliance,High,The citation supports a specific factual claim regarding the contribution of RIPK4 dysregulation to tumor occurrence and development.,gemini-3.6-flash,ams560-citation-v1
+ANN-0031,Reliance,High,The citation supports a specific factual claim that miRNAs play a role in cardiac development and physiology.,gemini-3.6-flash,ams560-citation-v1
+ANN-0032,Reliance,High,The context explicitly uses a specific finding from the cited paper to support the citing paper's own results.,gemini-3.6-flash,ams560-citation-v1
+ANN-0033,Reliance,High,The citation supports a specific factual finding regarding food intake reduction in rats with hypothalamic PTP1B knockdown.,gemini-3.6-flash,ams560-citation-v1
+ANN-0034,Reliance,High,The context uses a specific finding from the cited work about mice lacking the TNF-a receptor to support an analogy regarding energy expenditure regulation.,gemini-3.6-flash,ams560-citation-v1
+ANN-0035,Reliance,High,The citation is used to support a specific factual claim regarding the paradigm that initial primordial follicle growth is gonadotropin independent.,gemini-3.6-flash,ams560-citation-v1
+ANN-0036,Reliance,High,The citation directly supports a specific factual claim regarding Beclin1 regulating CD36 and Trem2 recycling via the retromer complex.,gemini-3.6-flash,ams560-citation-v1
+ANN-0037,Reliance,High,"The citation supports a specific factual claim regarding DDR1's role in promoting oncogenesis, cell migration, and invasion.",gemini-3.6-flash,ams560-citation-v1
+ANN-0038,Reliance,High,The citation is used to support a specific factual claim regarding WSTF being indispensable for the function of transcriptional activators in vitro.,gemini-3.6-flash,ams560-citation-v1
+ANN-0039,Reliance,High,The citation is used to support a specific factual claim regarding ddx5 and ddx17 acting as transcriptional coregulators.,gemini-3.6-flash,ams560-citation-v1
+ANN-0040,Unclear / Insufficient Context,High,The context sentence is incomplete and abruptly truncates at the end.,gemini-3.6-flash,ams560-citation-v1
+ANN-0041,Reliance,High,The citation directly supports a specific factual claim regarding the biological activities of curcumin.,gemini-3.6-flash,ams560-citation-v1
+ANN-0042,Reliance,High,The cited work is used to support a specific factual claim regarding IL-6 dynamics after cardiopulmonary bypass.,gemini-3.6-flash,ams560-citation-v1
+ANN-0043,Reliance,High,The citation supports a specific factual claim that aberrant DNA methylation is related to various diseases and developmental disabilities.,gemini-3.6-flash,ams560-citation-v1
+ANN-0044,Reliance,High,The citation is used to support a specific factual claim about the biological consequences of epithelial to mesenchymal transition (EMT).,gemini-3.6-flash,ams560-citation-v1
+ANN-0045,Reliance,High,The citation is used to support a specific factual claim regarding the conserved C-terminal motifs and N-terminal sequence differences in Dnmt1 and Dnmt3 families.,gemini-3.6-flash,ams560-citation-v1
+ANN-0046,Unclear / Insufficient Context,High,The citation context sentence lacks an explicit reference marker or enough detail to determine how the cited work is used.,gemini-3.6-flash,ams560-citation-v1
+ANN-0047,Reliance,High,The citation context directly cites specific factual findings from the cited work regarding UCA1 expression and clinical correlations in gastric cancer.,gemini-3.6-flash,ams560-citation-v1
+ANN-0048,Reliance,High,The citation directly supports a specific factual statement regarding the efficacy and limitations of drug combinations in pancreatic cancer adjuvant chemotherapy.,gemini-3.6-flash,ams560-citation-v1
+ANN-0049,Reliance,High,The cited paper is used to support a specific factual claim regarding constitutive activation of AKT contributing to cell migration and invasion in lung carcinoma.,gemini-3.6-flash,ams560-citation-v1
+ANN-0050,Reliance,High,The citation is used to support a specific factual claim regarding the excretion of miRNAs with protein complexes.,gemini-3.6-flash,ams560-citation-v1
+ANN-0051,Reliance,High,The citation supports a specific factual claim regarding SATB1 acting as a repressor or activator depending on context.,gemini-3.6-flash,ams560-citation-v1
+ANN-0052,Reliance,High,The citation supports a specific factual claim regarding the effect of cardamonin on receptor expression levels.,gemini-3.6-flash,ams560-citation-v1
+ANN-0053,Reliance,High,The cited work supports a specific factual claim regarding the transcriptional and post-transcriptional regulation of miRNA biogenesis.,gemini-3.6-flash,ams560-citation-v1
+ANN-0054,Reliance,High,The citation provides factual support describing the mechanism of exosome release via multivesicular bodies.,gemini-3.6-flash,ams560-citation-v1
+ANN-0055,Reliance,High,The citation supports a specific factual claim that inhibiting the COX-2/PGE2 and PI3K/Akt signaling pathways causes undesirable side effects.,gemini-3.6-flash,ams560-citation-v1
+ANN-0056,Unclear / Insufficient Context,High,The citation context is reference-list-like and lacks a full sentence describing how the cited work is used.,gemini-3.6-flash,ams560-citation-v1
+ANN-0057,Reliance,High,The citing text relies on a vector (pIS0) adopted from the cited work for its experimental procedure.,gemini-3.6-flash,ams560-citation-v1
+ANN-0058,Reliance,High,The cited work supports the specific factual claim that DDR1 isoforms exhibit differences in protein interactions.,gemini-3.6-flash,ams560-citation-v1
+ANN-0059,Reliance,High,The citing context directly compares its observed CSC fraction to the previously reported value from the cited study.,gemini-3.6-flash,ams560-citation-v1
+ANN-0060,Reliance,High,The cited work is used to support a specific factual claim regarding the selective release of miRNAs and its correlation with malignancy.,gemini-3.6-flash,ams560-citation-v1
+ANN-0061,Reliance,High,The context sentence asserts a specific factual claim regarding KSRP promoting microRNA biogenesis.,gemini-3.6-flash,ams560-citation-v1
+ANN-0062,Reliance,High,The citation is used to support a specific definition of the tumor microenvironment.,gemini-3.6-flash,ams560-citation-v1
+ANN-0063,Reliance,High,The cited work supports a specific factual claim regarding the regulatory role of microRNAs in gene expression and biological processes.,gemini-3.6-flash,ams560-citation-v1
+ANN-0064,Unclear / Insufficient Context,High,"The citation context is incomplete and fragmentary, ending abruptly with '; Penna et al.' without finishing the sentence.",gemini-3.6-flash,ams560-citation-v1
+ANN-0065,Reliance,High,The citation supports a specific factual claim regarding the use of natural exosomes as biological delivery vehicles for targeted tumor therapy.,gemini-3.6-flash,ams560-citation-v1
+ANN-0066,Reliance,High,The cited work is used to support a specific factual claim regarding stress-induced premature senescence of vascular endothelium in various diseases.,gemini-3.6-flash,ams560-citation-v1
+ANN-0067,Reliance,High,The citation context makes a substantive comparison to a specific quantitative finding (LC50 value) reported in the cited work.,gemini-3.6-flash,ams560-citation-v1
+ANN-0068,Reliance,High,"The citation is used to support a specific factual claim regarding the regulation of miR-222 levels, invasion, and migration via c-Jun and JNK activation.",gemini-3.6-flash,ams560-citation-v1
+ANN-0069,Unclear / Insufficient Context,High,The citation context is a sentence fragment and lacks sufficient surrounding text to clearly determine the relationship.,gemini-3.6-flash,ams560-citation-v1
+ANN-0070,Reliance,High,The citation is used to support a specific factual claim identifying Nck2 as a DDR1-interacting partner.,gemini-3.6-flash,ams560-citation-v1
+ANN-0071,Reliance,High,The citation context relies on the cited work to support a specific factual claim regarding the role of ROS in NAFLD liver damage and hepatic fibrosis.,gemini-3.6-flash,ams560-citation-v1
+ANN-0072,Reliance,High,The citation supports a specific factual claim regarding the ubiquitin/26S-proteasome pathway being an important regulatory process.,gemini-3.6-flash,ams560-citation-v1
+ANN-0073,Reliance,High,The citation is used to support a specific factual claim about drug resistance in bladder cancer being an obstruction to chemotherapy.,gemini-3.6-flash,ams560-citation-v1
+ANN-0074,Reliance,High,The citation supports a specific factual claim regarding aberrantly expressed miRNAs and their functional roles in human gastric cancer.,gemini-3.6-flash,ams560-citation-v1
+ANN-0075,Reliance,High,The citation directly supports a specific factual claim regarding virus-induced gene silencing not requiring the SGS2 gene.,gemini-3.6-flash,ams560-citation-v1
+ANN-0076,Reliance,High,The citation supports a specific factual claim that regulatory ncRNAs (miRNAs) are implicated in facilitating drug resistance.,gemini-3.6-flash,ams560-citation-v1
+ANN-0077,Reliance,High,The citation supports a specific factual claim regarding the limitations of primary NK cell-based immunotherapy.,gemini-3.6-flash,ams560-citation-v1
+ANN-0078,Reliance,High,The citation is used to support a specific factual claim regarding the function of the CMV suppressor 2b.,gemini-3.6-flash,ams560-citation-v1
+ANN-0079,Reliance,High,The citation directly supports a specific factual claim regarding the overexpression of the miR-17-92 cluster in cancers.,gemini-3.6-flash,ams560-citation-v1
+ANN-0080,Reliance,High,"The cited work supports a specific factual claim regarding the role of miRNA alterations in tumor development, progression, and metastasis.",gemini-3.6-flash,ams560-citation-v1
+ANN-0081,Unclear / Insufficient Context,High,"The citation context is incomplete and cut off mid-sentence, providing insufficient context to determine the citation function.",gemini-3.6-flash,ams560-citation-v1
+ANN-0082,Reliance,High,The citation is used to support a specific factual claim linking Chk2 mutations/deletions to the oncogenesis of multiple cancers.,gemini-3.6-flash,ams560-citation-v1
+ANN-0083,Reliance,High,The citation is part of a group supporting a specific factual claim that genetic mutations in various organisms have identified proteins required for RNAi.,gemini-3.6-flash,ams560-citation-v1
+ANN-0084,Reliance,High,The cited work supports a specific factual claim regarding the selective secretion of miR-1246 in breast cancer exosomes.,gemini-3.6-flash,ams560-citation-v1
+ANN-0085,Reliance,High,The citation directly supports specific factual claims about the percentage of protein-coding genes and non-coding RNA transcripts in the human genome.,gemini-3.6-flash,ams560-citation-v1
+ANN-0086,Critique,High,The sentence explicitly qualifies the cited study by pointing out data it did not present and stating what was outside its scope.,gemini-3.6-flash,ams560-citation-v1
+ANN-0087,Reliance,High,The citation provides specific factual evidence that genistein did not inhibit normal prostate cell growth.,gemini-3.6-flash,ams560-citation-v1
+ANN-0088,Unclear / Insufficient Context,High,"The citation context is incomplete and truncated at the end of the sentence, lacking clear citation placement.",gemini-3.6-flash,ams560-citation-v1
+ANN-0089,Reliance,High,The citation is used as factual support for the claim that specific gene mutations reduce or eliminate miRNA accumulation.,gemini-3.6-flash,ams560-citation-v1
+ANN-0090,Reliance,High,The citing text explicitly states that an in vitro AMPK kinase assay procedure was performed as described previously in the cited work.,gemini-3.6-flash,ams560-citation-v1
+ANN-0091,Reliance,High,The citation supports a specific factual claim about mouse phenotypes used for substantive comparison with the current findings.,gemini-3.6-flash,ams560-citation-v1
+ANN-0092,Reliance,High,The citing paper uses findings from the cited work to select and justify the treatment duration parameter for its methodology.,gemini-3.6-flash,ams560-citation-v1
+ANN-0093,Reliance,High,The citation is used to support the specific factual claim that the uPA family is involved in human cancer progression.,gemini-3.6-flash,ams560-citation-v1
+ANN-0094,Reliance,High,The citation directly supports the specific factual claim that Slug represses the transcription of the E-cadherin gene.,gemini-3.6-flash,ams560-citation-v1
+ANN-0095,Unclear / Insufficient Context,High,"The context sentence is truncated and fragmentary, ending mid-word without a visible citation anchor.",gemini-3.6-flash,ams560-citation-v1
+ANN-0096,Reliance,High,The citation is used to support a specific factual claim that wildtype full-length FGFR4 does not result in tumor formation.,gemini-3.6-flash,ams560-citation-v1
+ANN-0097,Reliance,High,The citation directly supports a specific experimental finding regarding Rab27a knockdown and DHA-treated cancer cell exosomes.,gemini-3.6-flash,ams560-citation-v1
+ANN-0098,Reliance,High,The context cites specific empirical findings from the cited study regarding lncRNA MEG3 expression and its regulatory effects in cervical cancer.,gemini-3.6-flash,ams560-citation-v1
+ANN-0099,Reliance,High,The citation supports a specific factual claim regarding the correlation of miRNA profiles between tumors and circulating exosomes.,gemini-3.6-flash,ams560-citation-v1
+ANN-0100,Reliance,High,The citation supports a specific factual claim that histone deacetylase inhibitors have entered late-phase clinical trials and received approval for therapy.,gemini-3.6-flash,ams560-citation-v1
+ANN-0101,Reliance,High,The citation is used to support a specific factual claim that certain inputs feeding into mTORC1 are independent of Rheb or PI3K-AKT.,gemini-3.6-flash,ams560-citation-v1
+ANN-0102,Unclear / Insufficient Context,High,"The citation context is fragmentary and incomplete, ending abruptly mid-sentence.",gemini-3.6-flash,ams560-citation-v1
+ANN-0103,Reliance,High,The citation supports a specific factual claim that Bcl-2 family members are partially regulated by STAT3.,gemini-3.6-flash,ams560-citation-v1
+ANN-0104,Reliance,High,The citation is used to support a specific factual statement regarding the prior generation and characterization of cell lines used in the study.,gemini-3.6-flash,ams560-citation-v1
+ANN-0105,Reliance,High,The citation directly supports the specific factual claim that cholesterol-enriched diets cause Aβ accumulation in the brain.,gemini-3.6-flash,ams560-citation-v1
+ANN-0106,Reliance,High,The citation supports a specific factual claim regarding the immunological safety and low tumor risk of using exosomes for miRNA delivery.,gemini-3.6-flash,ams560-citation-v1
+ANN-0107,Reliance,High,The citation is used to support a specific factual claim that antigen presenting proteins MHCI and MHCII are present in exosomes/EVs.,gemini-3.6-flash,ams560-citation-v1
+ANN-0108,Reliance,High,The citation context relies on the cited work to support a specific factual claim about a virus inhibiting RNAi in plants and Drosophila cells.,gemini-3.6-flash,ams560-citation-v1
+ANN-0109,Reliance,High,The citation is part of a group supporting a specific factual claim about viral suppressors interacting with host silencing machinery proteins.,gemini-3.6-flash,ams560-citation-v1
+ANN-0110,Reliance,High,The citation directly supports a specific factual claim regarding sirtuins regulating metabolic processes such as insulin secretion and glucose homeostasis.,gemini-3.6-flash,ams560-citation-v1
+ANN-0111,Unclear / Insufficient Context,High,"The sentence lacks a clear citation marker, making it impossible to determine how the cited work is specifically referenced or evaluated.",gemini-3.6-flash,ams560-citation-v1
+ANN-0112,Reliance,High,The citation supports a specific factual claim defining the ceRNA hypothesis and how lncRNAs function as miRNA sinks.,gemini-3.6-flash,ams560-citation-v1
+ANN-0113,Mention,High,"The citation context merely acknowledges the recent release of guidelines to situate the work in the literature, without relying on specific findings or methods.",gemini-3.6-flash,ams560-citation-v1
+ANN-0114,Reliance,High,The citation supports a specific factual claim regarding the capability of bimolecular fluorescence complementation analysis in living cells.,gemini-3.6-flash,ams560-citation-v1
+ANN-0115,Reliance,High,The citation supports a specific factual claim that the CMV 2b protein is the first VSR shown to bind an AGO in vivo.,gemini-3.6-flash,ams560-citation-v1
+ANN-0116,Reliance,High,The citing paper explicitly states that its immunofluorescence and FRET methodology was performed as described in the cited work.,gemini-3.6-flash,ams560-citation-v1
+ANN-0117,Reliance,High,The citation directly supports a specific factual claim regarding the heme-HO system being a key defense mechanism against oxidative stress.,gemini-3.6-flash,ams560-citation-v1
+ANN-0118,Reliance,High,The citation is used to support a specific finding or expectation derived directly from prior work.,gemini-3.6-flash,ams560-citation-v1
+ANN-0119,Reliance,High,The citation supports specific factual claims regarding NK cell cytotoxicity and limitations in glioblastoma immunotherapy due to the blood-brain barrier.,gemini-3.6-flash,ams560-citation-v1
+ANN-0120,Reliance,High,The citing paper uses the cosuppression-deficient sgs2 mutant established by the cited work to conduct an experiment.,gemini-3.6-flash,ams560-citation-v1
+ANN-0121,Reliance,High,The context uses the cited paper to support a specific factual claim regarding AMPK phosphorylation of Raptor and mTORC1 inhibition.,gemini-3.6-flash,ams560-citation-v1
+ANN-0122,Reliance,High,The citation is used to support a specific factual claim regarding the characterization of eukaryotic DNA methyltransferases in mammals.,gemini-3.6-flash,ams560-citation-v1
+ANN-0123,Reliance,High,The citing sentence explicitly states that a method (Real-time PCR amplification) was adopted directly from the cited work.,gemini-3.6-flash,ams560-citation-v1
+ANN-0124,Unclear / Insufficient Context,High,"The citation context sentence lacks a visible citation marker, making it impossible to determine how the cited paper is specifically referenced.",gemini-3.6-flash,ams560-citation-v1
+ANN-0125,Reliance,High,The cited work supports a specific factual claim regarding the tissue and cancer-type specificity of miRNA expression profiles.,gemini-3.6-flash,ams560-citation-v1
+ANN-0126,Reliance,High,The citation is used to support a specific factual claim that plasminogen activator inhibitor-1 is a target gene of miR-143.,gemini-3.6-flash,ams560-citation-v1
+ANN-0127,Unclear / Insufficient Context,High,"The citation context is fragmentary and malformed, consisting of spaced text and a list of citations without clear grammatical context.",gemini-3.6-flash,ams560-citation-v1
+ANN-0128,Reliance,High,The citation supports a specific factual claim regarding miR-124 regulating EMT and metastasis of breast cancer by targeting Slug.,gemini-3.6-flash,ams560-citation-v1
+ANN-0129,Reliance,High,The citation is part of a group supporting a specific factual claim that randomized trials showed adverse renal effects attributable to gelatin.,gemini-3.6-flash,ams560-citation-v1
+ANN-0130,Reliance,High,The citation is used to support a specific factual claim regarding the molecular and clinical implications of miRNA alterations in carcinoma and noncarcinoma cells.,gemini-3.6-flash,ams560-citation-v1
+ANN-0131,Reliance,High,The citation directly supports a specific factual claim regarding PPR domains mediating RNA-protein interactions.,gemini-3.6-flash,ams560-citation-v1
+ANN-0132,Reliance,High,The citation is used to support a specific factual claim regarding histone deacetylation and transcriptional repression.,gemini-3.6-flash,ams560-citation-v1
+ANN-0133,Reliance,High,The citation supports a specific factual claim that oxidative stress can directly activate IP3R to promote Ca2+ release from the ER.,gemini-3.6-flash,ams560-citation-v1
+ANN-0134,Reliance,High,The citation context makes a substantive comparison between the current study's findings and specific results reported in Buldak et al. (2014).,gemini-3.6-flash,ams560-citation-v1
+ANN-0135,Reliance,High,The citation supports a specific factual claim regarding a miR-34 mimic entering a phase I clinical trial for hepatocellular carcinoma.,gemini-3.6-flash,ams560-citation-v1
+ANN-0136,Reliance,High,The cited review is explicitly relied upon to support a specific factual claim regarding agents currently in human clinical trials.,gemini-3.6-flash,ams560-citation-v1
+ANN-0137,Reliance,High,The context uses the cited work to support a specific factual finding regarding the selection of a stem-like cell population through hypoxia and reoxygenation.,gemini-3.6-flash,ams560-citation-v1
+ANN-0138,Reliance,High,The citation supports a specific factual claim regarding the stage of disease diagnosis and its poor prognosis.,gemini-3.6-flash,ams560-citation-v1
+ANN-0139,Reliance,High,The citation supports a specific factual claim regarding the key role of HIF-1 in primary tumor growth and vascularization.,gemini-3.6-flash,ams560-citation-v1
+ANN-0140,Mention,High,"The cited work is referenced generally as a review summarizing mechanisms, without relying on a specific finding, method, or factual claim.",gemini-3.6-flash,ams560-citation-v1
+ANN-0141,Reliance,High,The context cites the paper to support a specific factual claim regarding how lncRNA TUG1 promotes cervical cancer progression.,gemini-3.6-flash,ams560-citation-v1
+ANN-0142,Reliance,High,The citing paper materially uses specific candidates/data from the cited work's pull-down assays as experimental controls.,gemini-3.6-flash,ams560-citation-v1
+ANN-0143,Reliance,High,The citation supports a specific factual claim about AMPK linkage to mediators of protein synthesis and cell growth.,gemini-3.6-flash,ams560-citation-v1
+ANN-0144,Reliance,High,The citation is used to support a specific factual claim regarding the lack of identified lumenal PSI assembly factors.,gemini-3.6-flash,ams560-citation-v1
+ANN-0145,Reliance,High,The citation is relied upon for a specific experimental method (MTT assay procedure) used to assess cell viability.,gemini-3.6-flash,ams560-citation-v1
+ANN-0146,Reliance,High,The citation supports a specific factual claim that ULK1 is not required for LC3-associated phagocytosis (LAP).,gemini-3.6-flash,ams560-citation-v1
+ANN-0147,Reliance,High,The citation context relies on the cited work to support a specific factual claim about the effect on hs-CRP and plasma MDA levels.,gemini-3.6-flash,ams560-citation-v1
+ANN-0148,Reliance,High,"The context relies on the cited paper to support specific factual claims and definitions regarding EMT, its discovery in development, and its role in cancer.",gemini-3.6-flash,ams560-citation-v1
+ANN-0149,Reliance,High,The citation is part of a group supporting a specific factual claim about miRNA deregulation in cancer initiation and progression.,gemini-3.6-flash,ams560-citation-v1
+ANN-0150,Reliance,High,The citation context explicitly describes specific experimental findings and conclusions established by the cited work.,gemini-3.6-flash,ams560-citation-v1
+ANN-0151,Reliance,High,The citation supports a specific factual claim regarding the involvement of beta-arrestin in mGluR5 recycling.,gemini-3.6-flash,ams560-citation-v1
+ANN-0152,Reliance,High,The citation supports a specific factual claim regarding regeneration being a constant feature in RHDV-infected rabbits.,gemini-3.6-flash,ams560-citation-v1
+ANN-0153,Reliance,High,The citation is used to support a specific factual claim about MMPs inducing EMT.,gemini-3.6-flash,ams560-citation-v1
+ANN-0154,Reliance,High,The citation supports a specific factual claim regarding how the expression of EMT-induced transcription factors is controlled.,gemini-3.6-flash,ams560-citation-v1
+ANN-0155,Reliance,High,The context sentence explicitly compares the current experimental finding to prior findings from the cited work to support the observation.,gemini-3.6-flash,ams560-citation-v1
+ANN-0156,Reliance,High,The citation context uses the cited work to support a specific factual claim regarding miR-200a acting as a regulator of EMT in pancreatic cancer.,gemini-3.6-flash,ams560-citation-v1
+ANN-0157,Reliance,High,The citation supports a specific factual claim regarding the involvement of several long noncoding RNAs in tumorigenesis.,gemini-3.6-flash,ams560-citation-v1
+ANN-0158,Reliance,High,The citation supports a specific factual claim about exosomes derived from immune cells being enriched in MHCII and costimulatory molecules.,gemini-3.6-flash,ams560-citation-v1
+ANN-0159,Reliance,High,The context cites specific empirical findings from prior work regarding tumor growth retardation and lack of apoptotic damage.,gemini-3.6-flash,ams560-citation-v1
+ANN-0160,Reliance,High,The citation supports a specific factual claim regarding how EMT and MET contribute to tumor cell migration and secondary metastasis.,gemini-3.6-flash,ams560-citation-v1
+ANN-0161,Reliance,High,The citation is part of a grouped set supporting a specific factual claim regarding the use of agomirs and antagomirs in cancer treatment.,gemini-3.6-flash,ams560-citation-v1
+ANN-0162,Reliance,High,The citation directly supports a specific factual claim regarding the role of let-7 and miR-200 in regulating EMT and cancer cell dedifferentiation.,gemini-3.6-flash,ams560-citation-v1
+ANN-0163,Reliance,High,The citing paper specifically adopts vectors and methods defined in the cited work for its experimental cloning procedure.,gemini-3.6-flash,ams560-citation-v1
+ANN-0164,Reliance,High,The citation context relies on the cited work to support a specific factual claim regarding Snail transcription factors in tumors and their prognostic relevance.,gemini-3.6-flash,ams560-citation-v1
+ANN-0165,Reliance,High,The citation supports a specific factual claim regarding the role of dietary fatty acid consumption as an extracellular inflammatory stimulus.,gemini-3.6-flash,ams560-citation-v1
+ANN-0166,Reliance,High,"The citation supports a specific factual claim that hypoxia stimulates exosome release in tumor types, leading to vascular cell activation and angiogenesis.",gemini-3.6-flash,ams560-citation-v1
+ANN-0167,Reliance,High,The citation is used to support a specific factual claim regarding the increase in caspase 2 activity.,gemini-3.6-flash,ams560-citation-v1
+ANN-0168,Reliance,High,The citation supports a specific factual claim regarding how lncRNAs function as ceRNAs to modulate target mRNAs of miRNAs.,gemini-3.6-flash,ams560-citation-v1
+ANN-0169,Reliance,High,The citation is used to support a specific factual claim and definition regarding the biological function of microRNAs.,gemini-3.6-flash,ams560-citation-v1
+ANN-0170,Reliance,High,The citation is part of a grouped set of references supporting a specific factual claim about gene regulation by miRNAs in plant developmental pathways.,gemini-3.6-flash,ams560-citation-v1
+ANN-0171,Unclear / Insufficient Context,High,"The citation context is malformed and fragmentary, starting with a broken URL artifact and lacking a complete sentence structure.",gemini-3.6-flash,ams560-citation-v1
+ANN-0172,Reliance,High,The citations support a specific factual claim regarding the mechanisms regulating p53 under normal circumstances and cellular stress.,gemini-3.6-flash,ams560-citation-v1
+ANN-0173,Reliance,High,The citation supports a specific factual claim that lncRNAs promote tumor cell invasion in uterine cervical cancer.,gemini-3.6-flash,ams560-citation-v1
+ANN-0174,Reliance,High,The cited paper supports a specific factual claim that tumor cell types secrete RNA-containing extracellular vesicles.,gemini-3.6-flash,ams560-citation-v1
+ANN-0175,Reliance,High,The citation supports a specific factual claim that miR-31 and miR-21 are associated with patient prognosis.,gemini-3.6-flash,ams560-citation-v1
+ANN-0176,Reliance,High,The citation supports a specific factual claim regarding the mechanisms and surface proteins involved in exosome-mediated cell-to-cell transfer.,gemini-3.6-flash,ams560-citation-v1
+ANN-0177,Mention,High,"The citation is used generally to situate the research topic in literature, acknowledging prior efforts to understand lncRNAs in cancer progression.",gemini-3.6-flash,ams560-citation-v1
+ANN-0178,Reliance,High,The context uses the cited study to support a specific factual finding regarding the association of miR-340-5p with breast tumor recurrence.,gemini-3.6-flash,ams560-citation-v1
+ANN-0179,Unclear / Insufficient Context,High,"The citation context consists only of author names and a reference number, providing insufficient text to determine the citation relationship.",gemini-3.6-flash,ams560-citation-v1
+ANN-0180,Reliance,High,The citing context cites a specific factual finding from the referenced work to support an inference about cellular differentiation.,gemini-3.6-flash,ams560-citation-v1
+ANN-0181,Reliance,High,The citing paper relies on specific lines and evidence previously described in the cited work to support its observation about gemmae production.,gemini-3.6-flash,ams560-citation-v1
+ANN-0182,Reliance,High,The citation supports a specific factual claim that miRNA-133a protects against myocardial fibrosis.,gemini-3.6-flash,ams560-citation-v1
+ANN-0183,Reliance,High,The citation directly supports a specific factual claim defining functional autophagy as culminating in lysosomal degradation.,gemini-3.6-flash,ams560-citation-v1
+ANN-0184,Reliance,High,The citation provides evidence for a specific factual claim regarding the use of antisense strategies against PRKAR1A to suppress tumor malignancy.,gemini-3.6-flash,ams560-citation-v1
+ANN-0185,Unclear / Insufficient Context,High,"The citation context is fragmentary and incomplete, making it impossible to determine the relationship.",gemini-3.6-flash,ams560-citation-v1
+ANN-0186,Reliance,High,The citation directly supports a specific factual claim regarding the genomic locations and classification of lncRNAs and lincRNAs.,gemini-3.6-flash,ams560-citation-v1
+ANN-0187,Mention,High,The citation is used to situate the study in the existing literature by acknowledging prior research on Sprouty deregulation in various cancers.,gemini-3.6-flash,ams560-citation-v1
+ANN-0188,Reliance,High,The citation supports a specific factual claim regarding androgen decreasing MMP-9 secretion in PC-3 cells.,gemini-3.6-flash,ams560-citation-v1
+ANN-0189,Reliance,High,The citation is used to support the specific factual claim that miR-221 and miR-222 are implicated in papillary thyroid carcinoma (PTC) carcinogenesis.,gemini-3.6-flash,ams560-citation-v1
+ANN-0190,Reliance,High,The citing paper relies on specific previous findings from the cited work to justify its experimental choice of striatal tissue.,gemini-3.6-flash,ams560-citation-v1
+ANN-0191,Reliance,High,The cited paper is used to support specific factual claims regarding TDP-43 inclusions in neurodegenerative diseases and its role in RNA/DNA processing.,gemini-3.6-flash,ams560-citation-v1
+ANN-0192,Critique,High,The context explicitly qualifies and questions the previous proposal regarding EV density made in the cited work.,gemini-3.6-flash,ams560-citation-v1
+ANN-0193,Reliance,High,The citation is used to support a specific factual claim regarding the effects of PI3K/Akt/mTOR pathway activation.,gemini-3.6-flash,ams560-citation-v1
+ANN-0194,Reliance,High,The citation supports a specific factual finding from prior work regarding tumor initiation efficiency in HIF knockdown subclones.,gemini-3.6-flash,ams560-citation-v1
+ANN-0195,Reliance,High,The citation supports a specific factual claim regarding mechanisms of cancer cell sensitization through PP2A inhibition.,gemini-3.6-flash,ams560-citation-v1
+ANN-0196,Reliance,High,The citation is used to support a specific factual claim defining the role of EMT in cancer cells.,gemini-3.6-flash,ams560-citation-v1
+ANN-0197,Reliance,High,The citation is used to adopt a specific experimental procedure/method for counting invaded cells from prior work.,gemini-3.6-flash,ams560-citation-v1
+ANN-0198,Reliance,High,The citation supports a specific factual claim regarding the involvement of miRNAs in biological processes such as differentiation and morphogenesis.,gemini-3.6-flash,ams560-citation-v1
+ANN-0199,Reliance,High,The citation supports a specific factual claim regarding the biological mechanism of AMPK activation in regulating mTORC1 and ULK1 during autophagy.,gemini-3.6-flash,ams560-citation-v1
+ANN-0200,Reliance,High,The cited work is part of a group of citations supporting a specific factual claim that miR-26 regulates the cell cycle in dividing cells.,gemini-3.6-flash,ams560-citation-v1
+ANN-0201,Reliance,High,The citing paper adopts specific experimental procedures and maintenance conditions for mosquito larvae from the cited work.,gemini-3.6-flash,ams560-citation-v1
+ANN-0202,Reliance,High,The citation context relies on a specific factual finding from the cited paper regarding miR-145 and glioma cell apoptosis.,gemini-3.6-flash,ams560-citation-v1
+ANN-0203,Reliance,High,The citation supports a specific factual claim regarding the transcriptional regulation of matrix metalloproteinases.,gemini-3.6-flash,ams560-citation-v1
+ANN-0204,Reliance,High,The citation supports a specific factual claim regarding the mechanism of microRNA targeting and posttranscriptional repression.,gemini-3.6-flash,ams560-citation-v1
+ANN-0205,Reliance,High,The citation supports a specific factual claim regarding how histone acetylation and deacetylation alter nucleosomal conformation in cells.,gemini-3.6-flash,ams560-citation-v1
+ANN-0206,Reliance,High,The citation supports a specific factual claim regarding TLR4 inactivating mutations protecting mice from obesity-induced insulin resistance.,gemini-3.6-flash,ams560-citation-v1
+ANN-0207,Reliance,High,The citation provides a specific factual definition/identity identifying Snail2 as encoding Slug.,gemini-3.6-flash,ams560-citation-v1
+ANN-0208,Reliance,High,The context uses the cited work to support a specific factual claim regarding the function of KEAP1 as a substrate adaptor protein.,gemini-3.6-flash,ams560-citation-v1
+ANN-0209,Unclear / Insufficient Context,High,The provided context sentence does not contain a citation or reference to the specified cited paper.,gemini-3.6-flash,ams560-citation-v1
+ANN-0210,Reliance,High,The citation supports the specific factual claim that zebrafish is a useful model for functional analysis of miRNAs and their conserved vertebrate roles.,gemini-3.6-flash,ams560-citation-v1
+ANN-0211,Reliance,High,"The citation directly supports a specific factual claim regarding the role of hTERT in cancer tumorigenesis, growth, migration, and invasion.",gemini-3.6-flash,ams560-citation-v1
+ANN-0212,Reliance,High,The citation supports a specific factual claim regarding the measurement of zones of inhibition in antimicrobial testing.,gemini-3.6-flash,ams560-citation-v1
+ANN-0213,Reliance,High,The citation is part of a group supporting a specific factual claim regarding cardiac aging mechanisms.,gemini-3.6-flash,ams560-citation-v1
+ANN-0214,Reliance,High,The citation directly supports a specific factual claim regarding attenuated DNA methylation resulting from the misexpression of de novo DNA methyltransferases.,gemini-3.6-flash,ams560-citation-v1
+ANN-0215,Reliance,High, The citation supports a specific factual claim that miR-9 is overexpressed in certain metastatic cancer types.,gemini-3.6-flash,ams560-citation-v1
+ANN-0216,Reliance,High,The citation is part of a group supporting a specific factual claim that plants expressing viral suppressors of gene silencing display developmental anomalies.,gemini-3.6-flash,ams560-citation-v1
+ANN-0217,Reliance,High,The citation supports a specific factual claim regarding targeting miRNA-mediated regulatory mechanisms as an attractive strategy for cancer therapy.,gemini-3.6-flash,ams560-citation-v1
+ANN-0218,Unclear / Insufficient Context,High,"The context sentence is incomplete and cut off mid-word at the end, making it fragmentary.",gemini-3.6-flash,ams560-citation-v1
+ANN-0219,Reliance,High,The citation directly supports a specific factual claim regarding how CAFs contribute to tumor development via secreted factors and exosomes.,gemini-3.6-flash,ams560-citation-v1
+ANN-0220,Reliance,High,The citation supports a specific factual claim regarding the involvement of epithelial-mesenchymal transition in HCC initiation and progression.,gemini-3.6-flash,ams560-citation-v1
+ANN-0221,Reliance,High, The context uses the cited work to support a specific factual claim regarding doxorubicin inhibiting HIF-1-dependent transcription and reducing cytokine mRNA levels.,gemini-3.6-flash,ams560-citation-v1
+ANN-0222,Reliance,High, The citation supports a specific factual claim regarding the participation of miRNAs in key cancer processes.,gemini-3.6-flash,ams560-citation-v1
+ANN-0223,Reliance,High,The citation context directly cites a specific finding/result from the cited study as a factual claim.,gemini-3.6-flash,ams560-citation-v1
+ANN-0224,Reliance,High,The sentence cites the reference to support a specific factual finding regarding let-7e binding to MMP9 and inducing stem cell differentiation.,gemini-3.6-flash,ams560-citation-v1
+ANN-0225,Reliance,High,"The context sentence makes a specific factual claim regarding DNMT1 maintaining methylation patterns during replication, relying on the cited work's findings.",gemini-3.6-flash,ams560-citation-v1
+ANN-0226,Reliance,High,The citation is used to support a specific factual claim regarding impacts on hepatic mitochondrial function.,gemini-3.6-flash,ams560-citation-v1
+ANN-0227,Reliance,High,The citation supports a specific factual claim regarding the enzymatic mechanism and process of DNA methylation.,gemini-3.6-flash,ams560-citation-v1
+ANN-0228,Reliance,High,The citation is used to support a specific factual claim regarding the effect of mutating NLS-like sequences on PTEN phosphatase function.,gemini-3.6-flash,ams560-citation-v1
+ANN-0229,Reliance,High,The citation directly supports a specific factual claim regarding the overrepresentation of purine-rich sequences in promoters and enhancers.,gemini-3.6-flash,ams560-citation-v1
+ANN-0230,Reliance,High,The citation is used to support an expected outcome based on the established concept of siRNA-triggered transitivity from the cited work.,gemini-3.6-flash,ams560-citation-v1
+ANN-0231,Reliance,High,The citation is used to support a specific factual claim regarding LOXL2's involvement in CDH1 repression and EMT induction.,gemini-3.6-flash,ams560-citation-v1
+ANN-0232,Reliance,High,The citation supports a specific factual claim regarding HRE consensus sequences identified in previous analyses.,gemini-3.6-flash,ams560-citation-v1
+ANN-0233,Reliance,High,The citation is used to reference a specific experimental method or material (antibody usage) adopted from prior work.,gemini-3.6-flash,ams560-citation-v1
+ANN-0234,Reliance,High,The citation is used to support a specific factual claim regarding the regulation of ABL and BCR/ABL expression by miR-203.,gemini-3.6-flash,ams560-citation-v1
+ANN-0235,Reliance,High,The citation supports a specific factual claim about DNA methylation being involved in transcriptional suppression of specific genes.,gemini-3.6-flash,ams560-citation-v1
+ANN-0236,Reliance,High,The citation is used to support a specific finding regarding how genetic contributions increase at extreme ages.,gemini-3.6-flash,ams560-citation-v1
+ANN-0237,Unclear / Insufficient Context,High,"The citation context is incomplete and grammatically truncated, making it impossible to confidently determine the full relationship.",gemini-3.6-flash,ams560-citation-v1
+ANN-0238,Reliance,High,The citing paper adopts a specific rearing procedure/method for A. aegypti from the cited work.,gemini-3.6-flash,ams560-citation-v1
+ANN-0239,Mention,High,The cited work is listed as a general example in a list of characterized transcriptional repressors without relying on specific findings.,gemini-3.6-flash,ams560-citation-v1
+ANN-0240,Reliance,High,The citation context attributes specific experimental findings and conclusions regarding hypoxia and AR binding directly to the cited study.,gemini-3.6-flash,ams560-citation-v1
+ANN-0241,Reliance,High,The citation is used to support a specific experimental finding regarding the reversal of inhibition by PI3CA re-expression.,gemini-3.6-flash,ams560-citation-v1
+ANN-0242,Reliance,High,The citation is used to support specific factual findings from the authors' previous study regarding the effects of synbiotic bread.,gemini-3.6-flash,ams560-citation-v1
+ANN-0243,Unclear / Insufficient Context,High,"The context text is malformed, truncated, and lacks a clear citation marker.",gemini-3.6-flash,ams560-citation-v1
+ANN-0244,Mention,High,The citation merely acknowledges general prior research on miRNA clusters in lung cancer without relying on specific findings or methods.,gemini-3.6-flash,ams560-citation-v1
+ANN-0245,Reliance,High,The cited work is used to support a specific factual claim that the majority of patients show chemo-resistance.,gemini-3.6-flash,ams560-citation-v1
+ANN-0246,Reliance,High,"The citation directly supports a specific factual finding regarding the effect of miR-138 restoration on HNSCC cell morphology, migration, and invasion.",gemini-3.6-flash,ams560-citation-v1
+ANN-0247,Reliance,High,The citation is used to support a specific factual claim regarding the disadvantages and side effects of antidepressant drugs.,gemini-3.6-flash,ams560-citation-v1
+ANN-0248,Reliance,High,The citation supports a specific factual claim regarding the cellular conditions under which autophagy is upregulated beyond basal levels.,gemini-3.6-flash,ams560-citation-v1
+ANN-0249,Reliance,High,The citation supports a specific factual claim and proposed biological mechanism regarding how lncRNAs act as miRNA sponges to regulate gene expression.,gemini-3.6-flash,ams560-citation-v1
+ANN-0250,Reliance,High,"The citation directly supports specific factual claims about NOTCH signaling's roles in normal development, tumorigenesis, and cancer stem cell functioning.",gemini-3.6-flash,ams560-citation-v1
+ANN-0251,Reliance,High,The citation supports a specific factual claim regarding the mechanisms and cytokine-inhibiting effects of nicotine.,gemini-3.6-flash,ams560-citation-v1
+ANN-0252,Reliance,High,The citation is used to support a specific factual claim regarding suppressing effects at multiple steps of the invasion-metastasis cascade.,gemini-3.6-flash,ams560-citation-v1
+ANN-0253,Reliance,High,The citing text cites the paper for a specific factual claim regarding its findings on inflammatory and oxidative stress parameters.,gemini-3.6-flash,ams560-citation-v1
+ANN-0254,Reliance,High,The citation is part of a group supporting a specific factual claim about the development of PI3K inhibitors.,gemini-3.6-flash,ams560-citation-v1
+ANN-0255,Reliance,High, The citation is used to support a specific factual claim regarding the conditions required to block the degradation of Snail.,gemini-3.6-flash,ams560-citation-v1
+ANN-0256,Reliance,High,The citation supports a specific factual claim regarding the effects of docetaxel and estramustine on FoxM1 expression and prostate cancer cell growth.,gemini-3.6-flash,ams560-citation-v1
+ANN-0257,Reliance,High,The citation directly supports a specific factual claim defining exosomes and their diameter.,gemini-3.6-flash,ams560-citation-v1
+ANN-0258,Reliance,High,The citation supports a specific factual claim regarding the chemical reaction rate between O2- and NO to form OONO-.,gemini-3.6-flash,ams560-citation-v1
+ANN-0259,Reliance,High,The cited work supports a specific factual claim that lactone and hydroxyl groups enhance the antioxidant activity of the compound.,gemini-3.6-flash,ams560-citation-v1
+ANN-0260,Reliance,High,The citation supports a specific factual claim regarding the involvement of transcription factors in various biological processes.,gemini-3.6-flash,ams560-citation-v1
+ANN-0261,Reliance,High,The citation is used as part of a group supporting a specific factual claim about developmental anomalies in VSR transgenic plants.,gemini-3.6-flash,ams560-citation-v1
+ANN-0262,Unclear / Insufficient Context,High,The citation context is a reference list fragment rather than a complete sentence showing how the work was used.,gemini-3.6-flash,ams560-citation-v1
+ANN-0263,Reliance,High,The context uses the cited work to support a specific factual claim regarding the beneficial effects of HO-1 induction on hepatic lipid accumulation.,gemini-3.6-flash,ams560-citation-v1
+ANN-0264,Reliance,High,The citation is used to support a specific definition and characterization criterion for monocytes adopted from prior work.,gemini-3.6-flash,ams560-citation-v1
+ANN-0265,Reliance,High,The citation is used to support a specific factual claim regarding the effect of losing extracellular matrix contact on stem cell numbers.,gemini-3.6-flash,ams560-citation-v1
+ANN-0266,Reliance,High,The citation supports a specific factual claim that decreasing MMP-9 in GBM cells reduces their invasive capacity.,gemini-3.6-flash,ams560-citation-v1
+ANN-0267,Reliance,High,The citation is used to support a specific factual claim regarding the cellular effects of ROS and free iron pools.,gemini-3.6-flash,ams560-citation-v1
+ANN-0268,Reliance,High,The citing paper adopts a specific experimental procedure (Transwell migration) from the cited work.,gemini-3.6-flash,ams560-citation-v1
+ANN-0269,Reliance,High,The citation is used to support a specific factual claim that AGO1 protein is degraded in a proteasome-independent manner.,gemini-3.6-flash,ams560-citation-v1
+ANN-0270,Reliance,High,The citation is used to support a specific factual claim regarding the difficulty of establishing in vivo MSC differentiation.,gemini-3.6-flash,ams560-citation-v1
+ANN-0271,Reliance,High,The citation is used to support a specific factual claim regarding the regulatory role of miRNAs in gene transcription.,gemini-3.6-flash,ams560-citation-v1
+ANN-0272,Unclear / Insufficient Context,High,"The context is fragmentary and table-like, lacking complete sentence structure to determine the citation relationship.",gemini-3.6-flash,ams560-citation-v1
+ANN-0273,Reliance,High,The citation directly supports a specific factual finding that sense cystatin C clones reduced tumor invasiveness and formation in nude mice.,gemini-3.6-flash,ams560-citation-v1
+ANN-0274,Reliance,High,The citation directly supports a specific factual claim regarding α7 nAChR stimulation blocking proinflammatory cytokine expression.,gemini-3.6-flash,ams560-citation-v1
+ANN-0275,Reliance,High,The citation supports a specific factual claim regarding the use of high-throughput technologies to reveal NEAT1 interactions.,gemini-3.6-flash,ams560-citation-v1
+ANN-0276,Reliance,High,The cited work supports a specific factual claim regarding nestin expression and neural fate acquisition in MSCs.,gemini-3.6-flash,ams560-citation-v1
+ANN-0277,Reliance,High,The citation supports a specific factual claim regarding the role of HST and HST-independent mechanisms in miRNA nuclear export.,gemini-3.6-flash,ams560-citation-v1
+ANN-0278,Reliance,High,The citation supports the specific factual claim that 53BP1 serves as a focal marker of DNA DSB repair.,gemini-3.6-flash,ams560-citation-v1
+ANN-0279,Reliance,High,The citation supports a specific factual claim regarding the role of miR-9 in stimulating angiogenesis and regulating E-cadherin.,gemini-3.6-flash,ams560-citation-v1
+ANN-0280,Reliance,High,The citation is used to support a specific factual claim regarding the structural/functional similarity between PARP2 and PARP1.,gemini-3.6-flash,ams560-citation-v1
+ANN-0281,Reliance,High,The citation is used to support a specific factual claim regarding the effects of ADH overexpression on alcohol-induced myocardial defects.,gemini-3.6-flash,ams560-citation-v1
+ANN-0282,Reliance,High,The citation supports a specific factual claim regarding resveratrol's protective effects against brain damage from ischemia and trauma.,gemini-3.6-flash,ams560-citation-v1
+ANN-0283,Unclear / Insufficient Context,High,The provided citation context is a fragmentary sentence that lacks sufficient information to determine the relationship.,gemini-3.6-flash,ams560-citation-v1
+ANN-0284,Reliance,High,The citation is used to support a specific factual claim regarding viral siRNA-guided silencing in an AGO-containing effector complex based on previous study findings.,gemini-3.6-flash,ams560-citation-v1
+ANN-0285,Critique,High,The citing text qualifies or challenges the cited paper's finding by showing that p53 knockdown did not alter Rnd3 expression in their cell line.,gemini-3.6-flash,ams560-citation-v1
+ANN-0286,Unclear / Insufficient Context,High,"The citation context is fragmentary, missing proper citation tags, and cut off at the end.",gemini-3.6-flash,ams560-citation-v1
+ANN-0287,Reliance,High,The citation supports a specific factual claim regarding the mechanisms by which microRNAs induce gefitinib-induced apoptosis and epithelial-mesenchymal transition.,gemini-3.6-flash,ams560-citation-v1
+ANN-0288,Unclear / Insufficient Context,High,"The context is a sentence fragment missing the main clause, making it incomplete and insufficient to confidently determine the relationship.",gemini-3.6-flash,ams560-citation-v1
+ANN-0289,Reliance,High,The citation directly supports a specific factual claim regarding HOTAIR functioning as a competing endogenous RNA sponge in cancer.,gemini-3.6-flash,ams560-citation-v1
+ANN-0290,Reliance,High,"The citation directly supports a specific factual claim regarding the reaction of hypoacetylated, methylated promoters to inhibitor treatment.",gemini-3.6-flash,ams560-citation-v1
+ANN-0291,Reliance,High,The context sentence cites a specific finding demonstrated by the cited study regarding Foxd3 expression in NCSCs.,gemini-3.6-flash,ams560-citation-v1
+ANN-0292,Reliance,High,The citation supports a specific factual claim regarding microRNA overexpression in thyroid and other cancers.,gemini-3.6-flash,ams560-citation-v1
+ANN-0293,Reliance,High,The context indicates that a Western blotting procedure was adopted directly from the cited work.,gemini-3.6-flash,ams560-citation-v1
+ANN-0294,Reliance,High,The citation directly supports a specific factual claim that ZEB2 upregulates mesenchymal markers such as vimentin.,gemini-3.6-flash,ams560-citation-v1
+ANN-0295,Unclear / Insufficient Context,High,The citation context lacks a visible citation marker or clear reference to the cited paper.,gemini-3.6-flash,ams560-citation-v1
+ANN-0296,Unclear / Insufficient Context,High,"The citation context is fragmentary and incomplete, beginning mid-word ('tered in vivo...').",gemini-3.6-flash,ams560-citation-v1
+ANN-0297,Reliance,High,The context sentence uses the cited work to support a specific factual claim regarding miR-145 and differentiation of endometrial cancer stem cells.,gemini-3.6-flash,ams560-citation-v1
+ANN-0298,Reliance,High,The context shows the citing paper adopted a specific experimental method (clonogenic assay) from the cited work.,gemini-3.6-flash,ams560-citation-v1
+ANN-0299,Reliance,High,The citation is used to support a specific structural claim regarding b-sheet motifs forming superbarrel structures.,gemini-3.6-flash,ams560-citation-v1
+ANN-0300,Reliance,High,The cited work supports specific factual claims regarding the role of miR-92a in various cancers.,gemini-3.6-flash,ams560-citation-v1
+ANN-0301,Reliance,High,The context sentence cites a specific finding from the cited work to support a factual claim regarding CDR1as in HCC cells.,gemini-3.6-flash,ams560-citation-v1
+ANN-0302,Reliance,High,The citation supports a specific factual claim that microRNAs act as regulators of hypoxia and angiogenesis.,gemini-3.6-flash,ams560-citation-v1
+ANN-0303,Reliance,High,The citation supports a specific factual claim regarding the role of noncoding RNAs in human pathophysiologic processes and tumorigenesis.,gemini-3.6-flash,ams560-citation-v1
+ANN-0304,Reliance,High,The context uses the cited work to support a specific factual finding regarding cystatin C gene transfection reducing cell invasiveness and tumor formation.,gemini-3.6-flash,ams560-citation-v1
+ANN-0305,Reliance,High,The citation context makes a substantive comparison and agreement with a specific finding from the cited work.,gemini-3.6-flash,ams560-citation-v1
+ANN-0306,Reliance,High,The citation context relies on the cited paper to support a specific factual claim listing particular A-beta degrading enzymes.,gemini-3.6-flash,ams560-citation-v1
+ANN-0307,Reliance,High,The citation is used to support a specific factual claim regarding the modest effect of kinase inhibitors on viral replication.,gemini-3.6-flash,ams560-citation-v1
+ANN-0308,Critique,High,The context explicitly notes a contradiction with the cited studies and attributes the discrepancy to potential methodological limitations in those prior works.,gemini-3.6-flash,ams560-citation-v1
+ANN-0309,Reliance,High,The citation directly supports a specific factual claim about the essential role of the Beclin-1-PI3K-III core complex in vesicle nucleation.,gemini-3.6-flash,ams560-citation-v1
+ANN-0310,Reliance,High,The citation provides a specific factual finding from the cited study regarding MTA1 transgenic mice phenotypes for comparison.,gemini-3.6-flash,ams560-citation-v1
+ANN-0311,Reliance,High,The citation supports a specific factual claim regarding the role of microRNAs in gene regulation and tumor progression.,gemini-3.6-flash,ams560-citation-v1
+ANN-0312,Reliance,High,The citation context uses the cited work alongside others to support a specific factual claim regarding MDM2/MDMX downregulation activating the p53 pathway.,gemini-3.6-flash,ams560-citation-v1
+ANN-0313,Reliance,High,The citation supports a specific factual claim regarding the limited ability of the damaged heart to regenerate myocardium leading to heart failure.,gemini-3.6-flash,ams560-citation-v1
+ANN-0314,Reliance,High,The citation supports a specific factual claim regarding increased beclin1 expression during stress-induced autophagy.,gemini-3.6-flash,ams560-citation-v1
+ANN-0315,Reliance,High,The citation cites specific findings from the cited paper regarding FOXM1 overexpression and inhibition affecting EMT phenotype in pancreatic cancer cells.,gemini-3.6-flash,ams560-citation-v1
+ANN-0316,Reliance,High,The citing paper adopts a specific methodology/procedure for AAV8 packaging described in the cited work.,gemini-3.6-flash,ams560-citation-v1
+ANN-0317,Reliance,High,The citation is used to support specific factual claims regarding the role of Fbxw7 expression and knockdown in HCC cell phenotypes.,gemini-3.6-flash,ams560-citation-v1
+ANN-0318,Reliance,High,The citation supports a specific factual claim regarding AMPK enhancing SIRT1 activity in relation to cellular energy balance.,gemini-3.6-flash,ams560-citation-v1
+ANN-0319,Reliance,High,The citation directly supports a specific factual claim regarding the location of amyloid deposits in the late phase of AD.,gemini-3.6-flash,ams560-citation-v1
+ANN-0320,Reliance,High,The citation supports a specific factual claim regarding higher PARP activity and reduced NAD+ content in aged rodent tissues.,gemini-3.6-flash,ams560-citation-v1
+ANN-0321,Reliance,High,The citation supports a specific factual claim regarding common isolation sources for mesenchymal stem cells.,gemini-3.6-flash,ams560-citation-v1
+ANN-0322,Reliance,High,The citation directly supports a specific factual claim regarding how miR-186 inhibits GSC growth.,gemini-3.6-flash,ams560-citation-v1
+ANN-0323,Reliance,High,The context relies on the cited paper for a specific factual claim regarding miR-9's inhibitory effect on E-cadherin in breast epithelial cells.,gemini-3.6-flash,ams560-citation-v1
+ANN-0324,Reliance,High,The citation is used to support a specific factual claim regarding the cardioprotective effects of tocotrienol at low concentrations.,gemini-3.6-flash,ams560-citation-v1
+ANN-0325,Reliance,High,The cited work is part of a group supporting a specific factual claim regarding the biological processes in which the mechanism is implicated.,gemini-3.6-flash,ams560-citation-v1
+ANN-0326,Unclear / Insufficient Context,High,"The citation context is fragmentary, truncated mid-sentence, and merges into an unrelated figure caption, providing insufficient context.",gemini-3.6-flash,ams560-citation-v1
+ANN-0327,Reliance,High,"The citation supports a specific factual claim regarding miR-126 expression in OS tissues, which is substantively compared to the current study's findings.",gemini-3.6-flash,ams560-citation-v1
+ANN-0328,Reliance,High,The citation is used to support a specific factual claim that in vivo delivery of miRNAs is challenging.,gemini-3.6-flash,ams560-citation-v1
+ANN-0329,Reliance,High,The citation directly supports a specific factual claim regarding findings from the authors' previous study.,gemini-3.6-flash,ams560-citation-v1
+ANN-0330,Unclear / Insufficient Context,High,"The citation context is fragmentary and incomplete, starting mid-sentence.",gemini-3.6-flash,ams560-citation-v1
+ANN-0331,Reliance,High,"The citation supports the factual claim that mda-9/syntenin produces phenotypic changes, while noting the underlying mechanism remains an open question.",gemini-3.6-flash,ams560-citation-v1
+ANN-0332,Reliance,High,The citation is used to support the specific factual claim that microRNAs are heavily dysregulated in diseases such as cancer.,gemini-3.6-flash,ams560-citation-v1
+ANN-0333,Unclear / Insufficient Context,High,"The context sentence is malformed, incomplete, and lacks an explicit citation marker.",gemini-3.6-flash,ams560-citation-v1
+ANN-0334,Reliance,High,The citation directly supports a specific factual claim regarding curcumin exerting therapeutic effects by modulating miRNAs like miR-21 in cancer.,gemini-3.6-flash,ams560-citation-v1
+ANN-0335,Reliance,High,The citation is used to support specific factual claims regarding increased phosphorylation levels and Treg proliferation.,gemini-3.6-flash,ams560-citation-v1
+ANN-0336,Reliance,High,"The citation supports a specific factual claim that LPA2 assists in CP43 assembly, establishing Reliance.",gemini-3.6-flash,ams560-citation-v1
+ANN-0337,Reliance,High,The citation is used to support a specific factual claim regarding the role of APPL1 in mediating adiponectin receptor actions in endothelial cells.,gemini-3.6-flash,ams560-citation-v1
+ANN-0338,Reliance,High,The citation supports a specific factual claim regarding ALDH2 attenuating alcohol-induced myocardial morphological and functional injury.,gemini-3.6-flash,ams560-citation-v1
+ANN-0339,Reliance,High,The citation is part of a group supporting a specific factual claim about the mechanisms of HDAC inhibitors.,gemini-3.6-flash,ams560-citation-v1
+ANN-0340,Reliance,High,The cited work is part of a group supporting a specific factual claim about transcriptional repressors regulating E-cadherin and EMT.,gemini-3.6-flash,ams560-citation-v1
+ANN-0341,Unclear / Insufficient Context,High,"The citation context is truncated, fragmentary, and missing an explicit citation marker.",gemini-3.6-flash,ams560-citation-v1
+ANN-0342,Reliance,High,The citation is used to support a specific factual claim regarding the protocol's validation data and robustness.,gemini-3.6-flash,ams560-citation-v1
+ANN-0343,Reliance,High,The citation is used to support a specific factual claim regarding the importance of DNA methylation in gene activation during Xenopus development.,gemini-3.6-flash,ams560-citation-v1
+ANN-0344,Reliance,High,The citation is used to support the specific factual claim that RDR6 plays a critical role in antiviral defense against several viruses.,gemini-3.6-flash,ams560-citation-v1
+ANN-0345,Reliance,High,The citation supports a specific factual claim regarding the presence or absence of a CtBP binding domain in Slug and Snail proteins.,gemini-3.6-flash,ams560-citation-v1
+ANN-0346,Reliance,High,The cited work is used to support a specific factual claim regarding the role of EMT in cancer cell migration and invasion.,gemini-3.6-flash,ams560-citation-v1
+ANN-0347,Reliance,High,The citation supports a specific factual claim regarding the lack of clear correlation between LC3-II increases and p62 decreases.,gemini-3.6-flash,ams560-citation-v1
+ANN-0348,Reliance,High,The cited work supports a specific factual claim regarding the involvement of microRNAs in clinical disease models.,gemini-3.6-flash,ams560-citation-v1
+ANN-0349,Reliance,High,The citation directly supports a specific factual claim regarding the mechanism of TAT-a-syn protective action involving HSP70 up-regulation.,gemini-3.6-flash,ams560-citation-v1
+ANN-0350,Reliance,High,The citing paper explicitly adopts an experimental procedure (hyperinsulinaemic–euglycaemic clamp) from the cited work.,gemini-3.6-flash,ams560-citation-v1
+ANN-0351,Reliance,High,The citation provides specific experimental evidence (findings from db/db mice after hepatic Sirt1 silencing) supporting the author's claim about Sirt1's therapeutic limitations.,gemini-3.6-flash,ams560-citation-v1
+ANN-0352,Reliance,High,The citation directly supports a specific factual claim about the tumor-suppressive mechanism and targets of miR-330-5p in pancreatic cancer cells.,gemini-3.6-flash,ams560-citation-v1
+ANN-0353,Reliance,High,The context makes a substantive comparison to specific findings reported in the cited paper.,gemini-3.6-flash,ams560-citation-v1
+ANN-0354,Reliance,High,The citation supports a specific factual claim defining the mechanism by which autophagosomes deliver cytoplasmic materials to lysosomes.,gemini-3.6-flash,ams560-citation-v1
+ANN-0355,Reliance,High,The citation supports a specific factual claim regarding the role of miRNA expression in tumorigenesis and glioblastoma pathophysiology.,gemini-3.6-flash,ams560-citation-v1
+ANN-0356,Reliance,High,The citation is used to support a specific factual claim regarding the implication of DDRs in several diseases.,gemini-3.6-flash,ams560-citation-v1
+ANN-0357,Reliance,High,The citation supports a specific experimental procedure adopted from prior work.,gemini-3.6-flash,ams560-citation-v1
+ANN-0358,Reliance,High,The citation provides evidence for a specific factual claim regarding the tumor-suppressive role of miR-143.,gemini-3.6-flash,ams560-citation-v1
+ANN-0359,Mention,High,The citation is used to generally situate the topic in the literature by noting that using vesicles as biomarkers is currently being explored.,gemini-3.6-flash,ams560-citation-v1
+ANN-0360,Reliance,High,The citation supports a specific factual claim describing the biochemical process of cleaving pre-miRNA into miRNA.,gemini-3.6-flash,ams560-citation-v1
+ANN-0361,Reliance,High,The citation directly supports a specific factual claim regarding HOTAIR as a potential therapeutic target in human osteosarcoma.,gemini-3.6-flash,ams560-citation-v1
+ANN-0362,Reliance,High,The citation is used to indicate a specific method or procedure adopted for Western blot sample preparation.,gemini-3.6-flash,ams560-citation-v1
+ANN-0363,Reliance,High,The citation is used to support a specific definition and classification criterion for long noncoding RNAs.,gemini-3.6-flash,ams560-citation-v1
+ANN-0364,Reliance,High,The citation directly supports a specific factual claim regarding how PARP-1 influences metabolic regulation and diseases.,gemini-3.6-flash,ams560-citation-v1
+ANN-0365,Reliance,High,The citation supports a specific factual claim regarding the involvement of miRNA regulation in multiple diseases.,gemini-3.6-flash,ams560-citation-v1
+ANN-0366,Reliance,High,The citation supports specific biomarkers and methodological procedures used to measure macroautophagic responses.,gemini-3.6-flash,ams560-citation-v1
+ANN-0367,Reliance,High,The citation is used to support a specific factual claim regarding miRNA correlations in ovarian cancer.,gemini-3.6-flash,ams560-citation-v1
+ANN-0368,Reliance,High,The citation is used to support a specific factual claim regarding PDGF-D crosstalking with the NF-kB pathway.,gemini-3.6-flash,ams560-citation-v1
+ANN-0369,Reliance,High,The cited paper supports a specific factual claim that CD133 is a marker used for identifying and isolating brain cancer stem cells.,gemini-3.6-flash,ams560-citation-v1
+ANN-0370,Reliance,High,The citation supports a specific factual claim regarding the role of oligomeric alpha-syn accumulation in neuronal dysfunction and degeneration.,gemini-3.6-flash,ams560-citation-v1
+ANN-0371,Reliance,High,The citation supports a specific factual claim regarding p53 activation leading to apoptosis via transcriptional activation of pro-apoptotic genes.,gemini-3.6-flash,ams560-citation-v1
+ANN-0372,Reliance,High,The cited work is used to support the specific factual claim that HMGA2 is involved in EMT maintenance in pancreatic cancer.,gemini-3.6-flash,ams560-citation-v1
+ANN-0373,Reliance,High,The citation is used to support a specific factual claim about the association of Snail and ZEB1 expression with tumor grade and poor prognosis.,gemini-3.6-flash,ams560-citation-v1
+ANN-0374,Reliance,High,"The citation is part of a group supporting specific factual claims about the mechanisms leading to aberrant miRNA expression, including promoter methylation.",gemini-3.6-flash,ams560-citation-v1
+ANN-0375,Reliance,High,The citation directly supports a specific factual claim regarding the low expression of E-cadherin in gliomas.,gemini-3.6-flash,ams560-citation-v1
+ANN-0376,Reliance,High,The citation is used to support a specific factual claim regarding the evolutionary conservation of miR-375 in mammals.,gemini-3.6-flash,ams560-citation-v1
+ANN-0377,Reliance,High,The citation is used to support a specific factual claim that intracellular and exosome miRNAs can regulate brain metastasis.,gemini-3.6-flash,ams560-citation-v1
+ANN-0378,Reliance,High,The citation supports a specific factual claim that miR-145(5p) is downregulated and functions as a tumor suppressor in gastric cancer.,gemini-3.6-flash,ams560-citation-v1
+ANN-0379,Reliance,High,"The citation is used to support specific factual claims about TINCR's origin, role in epidermal differentiation, and downregulation in carcinoma.",gemini-3.6-flash,ams560-citation-v1
+ANN-0380,Reliance,High,The citing paper relies on the cited work for the specific cell line growth conditions and procedures.,gemini-3.6-flash,ams560-citation-v1
+ANN-0381,Reliance,High,The cited work supports a specific factual claim that exosomal circRNAs have been discovered in certain cancers.,gemini-3.6-flash,ams560-citation-v1
+ANN-0382,Reliance,High,The citation directly supports a specific factual claim regarding the components and role of the extracellular matrix.,gemini-3.6-flash,ams560-citation-v1
+ANN-0383,Reliance,High,The citation supports a specific factual claim regarding natural agents altering the expression of specific miRNAs.,gemini-3.6-flash,ams560-citation-v1
+ANN-0384,Reliance,High,The citation directly supports the specific factual claim that Calpain1 is secreted along with alpha-synuclein.,gemini-3.6-flash,ams560-citation-v1
+ANN-0385,Reliance,High,The citation supports a specific factual finding regarding the rescue of pathology and reduced apoptosis in multiple tissues.,gemini-3.6-flash,ams560-citation-v1
+ANN-0386,Unclear / Insufficient Context,High,"The citation context is incomplete and fragmentary, providing insufficient text to determine the relationship.",gemini-3.6-flash,ams560-citation-v1
+ANN-0387,Reliance,High,The citation is used to support a specific factual claim regarding Chk2's ability to induce apoptosis.,gemini-3.6-flash,ams560-citation-v1
+ANN-0388,Reliance,High,The citation supports a specific factual claim that miRNA target prediction algorithms identify several hundreds of potential targets for miR-19.,gemini-3.6-flash,ams560-citation-v1
+ANN-0389,Reliance,High,The citation supports a specific factual claim regarding the hallmarks of epithelial-mesenchymal transition (EMT) phenotypes.,gemini-3.6-flash,ams560-citation-v1
+ANN-0390,Mention,High,The citation is part of a broad background statement acknowledging prior literature on miRNA's regulatory roles without relying on specific findings or methods.,gemini-3.6-flash,ams560-citation-v1
+ANN-0391,Reliance,High,The citation is used to support a specific factual finding regarding the effect of miR-23a transfection in HUVECs.,gemini-3.6-flash,ams560-citation-v1
+ANN-0392,Reliance,High,The citation is used to support a specific factual claim regarding the effects of bezafibrate administration in liver.,gemini-3.6-flash,ams560-citation-v1
+ANN-0393,Reliance,High,The citation supports a specific factual claim regarding the link between TCF7L2 and pancreatic beta cell function.,gemini-3.6-flash,ams560-citation-v1
+ANN-0394,Reliance,High,The citation supports a specific procedural method used to determine protein concentrations via a BCA assay kit.,gemini-3.6-flash,ams560-citation-v1
+ANN-0395,Reliance,High,"The citation is used to support a specific factual claim regarding WFA's vimentin-dependent, anti-angiogenic activity.",gemini-3.6-flash,ams560-citation-v1
+ANN-0396,Reliance,High,The cited work is used to support a specific factual claim regarding the low activity of single-agent therapy in solid tumors.,gemini-3.6-flash,ams560-citation-v1
+ANN-0397,Reliance,High,The citation is used to support a specific factual claim regarding TCV infection causing a decrease in miRNA accumulation.,gemini-3.6-flash,ams560-citation-v1
+ANN-0398,Reliance,High,The citation supports a specific factual claim that HOTAIR represses HOXD gene expression and promotes breast cancer metastasis.,gemini-3.6-flash,ams560-citation-v1
+ANN-0399,Reliance,High,The citation context makes a specific factual claim about the p25 protein blocking systemic spread of gene silencing.,gemini-3.6-flash,ams560-citation-v1
+ANN-0400,Reliance,High,The citation supports a specific factual claim regarding the functional roles of activated AMPK in metabolism and mitochondrial function.,gemini-3.6-flash,ams560-citation-v1
+ANN-0401,Unclear / Insufficient Context,High,"The citation context is fragmentary and starts mid-sentence, making it impossible to fully interpret the claim associated with the citation.",gemini-3.6-flash,ams560-citation-v1
+ANN-0402,Mention,High,The citation is used in a general statement acknowledging that prior literature has identified plant virus RNA silencing suppressor proteins over the years.,gemini-3.6-flash,ams560-citation-v1
+ANN-0403,Reliance,High,The citation is used to support a specific factual claim regarding the prognostic significance of low IL-6 levels in HCC tissues.,gemini-3.6-flash,ams560-citation-v1
+ANN-0404,Reliance,High,The citation directly supports a specific factual claim regarding AMPK's role in cellular metabolism and its activation during ATP depletion.,gemini-3.6-flash,ams560-citation-v1
+ANN-0405,Unclear / Insufficient Context,High,The citation context is a fragmentary sentence fragment that lacks sufficient information to determine the specific citation relationship.,gemini-3.6-flash,ams560-citation-v1
+ANN-0406,Reliance,High,The citation directly supports a specific factual claim that PRKACB induces breast cancer cell migration.,gemini-3.6-flash,ams560-citation-v1
+ANN-0407,Reliance,High,The citation supports a specific factual claim regarding the stages of the antiviral silencing pathway targeted by VSRs.,gemini-3.6-flash,ams560-citation-v1
+ANN-0408,Reliance,High,The citation is used to support a specific experimental procedure and treatment protocol used in the study.,gemini-3.6-flash,ams560-citation-v1
+ANN-0409,Reliance,High,The citation is used to support a specific factual comparison regarding the characteristics of the Cf-9 complex.,gemini-3.6-flash,ams560-citation-v1
+ANN-0410,Reliance,High,The citation is used to support specific factual claims regarding the properties and suitability of plant essential oils for mosquito control.,gemini-3.6-flash,ams560-citation-v1
+ANN-0411,Reliance,High,The citation is used to support a specific factual claim regarding the mechanisms involved in the regulation of EMT.,gemini-3.6-flash,ams560-citation-v1
+ANN-0412,Reliance,High,The citation is used to support a specific finding regarding antibody efficacy by comparing and showing consistency with previous results.,gemini-3.6-flash,ams560-citation-v1
+ANN-0413,Reliance,High,The citation context relies on the cited paper to support a specific factual claim regarding lncRNA HOTTIP's role in pancreatic cancer cell survival and metastasis.,gemini-3.6-flash,ams560-citation-v1
+ANN-0414,Reliance,High,The citation is used to support a specific factual claim regarding how protective autophagy delays necrosis after ischemic injury.,gemini-3.6-flash,ams560-citation-v1
+ANN-0415,Unclear / Insufficient Context,High,"The citation context is fragmentary and incomplete, missing the subject of the sentence prior to the citation.",gemini-3.6-flash,ams560-citation-v1
+ANN-0416,Reliance,High,The citation supports a specific factual claim regarding the potential physiological functions of caspase-2.,gemini-3.6-flash,ams560-citation-v1
+ANN-0417,Unclear / Insufficient Context,High,"The context sentence contains no citation marker or reference to the cited work, making it impossible to determine the relationship.",gemini-3.6-flash,ams560-citation-v1
+ANN-0418,Reliance,High,The citation supports a specific factual claim regarding the target genes of miR-221 and miR-222.,gemini-3.6-flash,ams560-citation-v1
+ANN-0419,Reliance,High,The citation supports a specific factual claim regarding the unsatisfactory 5-year overall survival rate of cervical cancer patients.,gemini-3.6-flash,ams560-citation-v1
+ANN-0420,Reliance,High,The citation context uses the cited study to support a specific factual claim regarding SIRT1's role in regulating insulin secretion.,gemini-3.6-flash,ams560-citation-v1
+ANN-0421,Reliance,High,The citation is used to support a specific factual claim regarding exosome-associated biomarkers and their presence in the blood of cancer patients.,gemini-3.6-flash,ams560-citation-v1
+ANN-0422,Reliance,High,The citation supports a specific factual claim about EGFR driving tumorigenesis and cancer progression through AKT signaling activation.,gemini-3.6-flash,ams560-citation-v1
+ANN-0423,Reliance,High,The citation supports a specific factual claim regarding AMPK-mediated phosphorylation of raptor at S792 and mTORC1 inactivation.,gemini-3.6-flash,ams560-citation-v1
+ANN-0424,Reliance,High,The citation supports a specific factual claim regarding the limited survival duration of lung cancer patients with brain metastasis.,gemini-3.6-flash,ams560-citation-v1
+ANN-0425,Reliance,High,The citation is used to support a specific factual claim regarding the effect of telomerase on tumor cell proliferative ability.,gemini-3.6-flash,ams560-citation-v1
+ANN-0426,Reliance,High,The cited paper supports a specific factual claim about SIRT1 facilitating AMPK activation and PGC1-a deacetylation leading to mitochondrial biogenesis.,gemini-3.6-flash,ams560-citation-v1
+ANN-0427,Reliance,High,"The citation is used to support a specific factual claim regarding how pathways regulate metabolic enzymes, oncogenes, and tumor suppressor genes to affect tumor metabolism.",gemini-3.6-flash,ams560-citation-v1
+ANN-0428,Reliance,High,The citation is used as a grouped reference to support a specific factual claim regarding resveratrol's role in cancer cell apoptosis via PI3K pathways.,gemini-3.6-flash,ams560-citation-v1
+ANN-0429,Reliance,High,The citation is part of a group supporting a specific factual claim about microRNA downregulation in thyroid anaplastic carcinomas and other cancers.,gemini-3.6-flash,ams560-citation-v1
+ANN-0430,Reliance,High,The citation directly supports a specific factual claim regarding Akt-mediated signaling and Bim induction.,gemini-3.6-flash,ams560-citation-v1
+ANN-0431,Reliance,High,The citation supports a specific factual claim regarding the biological function and regulatory role of Hypoxia-inducible factor 1 (HIF1).,gemini-3.6-flash,ams560-citation-v1
+ANN-0432,Reliance,High,The citation is used to support a specific factual claim regarding the controversial nature of nonmesodermal differentiation of MSCs.,gemini-3.6-flash,ams560-citation-v1
+ANN-0433,Reliance,High,The citation supports a specific factual claim about the role of the UPS in protein degradation.,gemini-3.6-flash,ams560-citation-v1
+ANN-0434,Reliance,High,The citation is used to reference a specific experimental method adopted from prior work.,gemini-3.6-flash,ams560-citation-v1
+ANN-0435,Reliance,High,The citation context relies on a specific factual finding reported by Baumberger et al. (2007).,gemini-3.6-flash,ams560-citation-v1
+ANN-0436,Reliance,High,The citation supports a specific factual claim regarding how cellular energy depletion and AMPK activity regulate autophagy.,gemini-3.6-flash,ams560-citation-v1
+ANN-0437,Reliance,High, The citation directly supports a specific factual claim regarding miR-424-5p's involvement in esophageal squamous cell carcinoma invasion and metastasis.,gemini-3.6-flash,ams560-citation-v1
+ANN-0438,Reliance,High,The citation is used to support a specific factual claim regarding miRNAs as biomarkers and therapeutic targets in cervical cancer.,gemini-3.6-flash,ams560-citation-v1
+ANN-0439,Reliance,High,The citation is part of a group supporting a specific factual claim regarding miR-200c dysregulation and its link to tumor progression.,gemini-3.6-flash,ams560-citation-v1
+ANN-0440,Reliance,High,The citation context relies on the cited work as specific preliminary evidence regarding the role of uPA/uPAR in mediating the effects of chemopreventive agents.,gemini-3.6-flash,ams560-citation-v1
+ANN-0441,Reliance,High,The citation context uses the cited work alongside others to support a specific factual claim regarding therapeutic resistance.,gemini-3.6-flash,ams560-citation-v1
+ANN-0442,Reliance,High, The cited work is used to support a specific factual claim regarding how oncogenic miRNAs target pro-apoptotic mRNAs to exert anti-apoptotic effects.,gemini-3.6-flash,ams560-citation-v1
+ANN-0443,Reliance,High,The citations are used to support a specific factual claim regarding the potency of phenformin compared to metformin.,gemini-3.6-flash,ams560-citation-v1
+ANN-0444,Reliance,High,The citation supports a specific factual claim regarding the reported correlation between high SOX2 levels and worse survival in cancer patients.,gemini-3.6-flash,ams560-citation-v1
+ANN-0445,Reliance,High,The cited work is used to support a specific factual claim regarding the role of certain miRNAs in increasing angiogenesis.,gemini-3.6-flash,ams560-citation-v1
+ANN-0446,Reliance,High,The cited work supports a specific factual claim that MSCs or their products promote organ healing in preclinical models.,gemini-3.6-flash,ams560-citation-v1
+ANN-0447,Reliance,High,The citation supports a specific factual claim regarding the involvement of uPA family members in human cancer progression.,gemini-3.6-flash,ams560-citation-v1
+ANN-0448,Reliance,High,"The citing paper materially uses p19-mediated enhancement of GFP expression, a procedure and finding established in the cited work.",gemini-3.6-flash,ams560-citation-v1
+ANN-0449,Reliance,High,The citation supports a specific factual claim regarding how the compound inhibits tumor expression of specific factors to prevent metastasis.,gemini-3.6-flash,ams560-citation-v1
+ANN-0450,Reliance,High,The citing paper relies on the cited work for a specific intracerebral injection procedural method.,gemini-3.6-flash,ams560-citation-v1
+ANN-0451,Reliance,High, The context materially relies on the mechanism of LAP (LC3-associated phagocytosis) to support the study's conclusion regarding tumor immune tolerance.,gemini-3.6-flash,ams560-citation-v1
+ANN-0452,Reliance,High,The citation is used to support a specific factual claim regarding marker changes during epithelial-mesenchymal transition.,gemini-3.6-flash,ams560-citation-v1
+ANN-0453,Reliance,High,The citation context relies on reference 24 to support a specific factual claim regarding the transrepression of the VDIR transactivation function.,gemini-3.6-flash,ams560-citation-v1
+ANN-0454,Reliance,Medium,The sentence cites the work to support a specific factual statement regarding the methodology (use of fresh tissue) used in the cited study.,gemini-3.6-flash,ams560-citation-v1
+ANN-0455,Reliance,High,The citation supports a specific factual claim regarding the role of lncRNA Fendrr in heart wall development.,gemini-3.6-flash,ams560-citation-v1
+ANN-0456,Reliance,High,The citation supports a specific factual claim regarding the role of the miR-200 family in prostate cancer stem cell-like qualities.,gemini-3.6-flash,ams560-citation-v1
+ANN-0457,Reliance,High,The citation supports a specific factual claim regarding Mdm2 downregulating Slug and increasing E-cadherin.,gemini-3.6-flash,ams560-citation-v1
+ANN-0458,Reliance,High,The citation directly supports a specific factual claim about the function and regulatory nature of the ubiquitin-proteasome pathway.,gemini-3.6-flash,ams560-citation-v1
+ANN-0459,Reliance,High,The citing paper directly adopts an identification method/procedure from the cited work.,gemini-3.6-flash,ams560-citation-v1
+ANN-0460,Reliance,High,The citation supports a specific factual claim regarding the involvement of deregulated miRNAs in human disease pathogenesis.,gemini-3.6-flash,ams560-citation-v1
+ANN-0461,Reliance,High,The citation is used to support a specific factual claim/definition identifying ATG7 as an essential autophagy gene.,gemini-3.6-flash,ams560-citation-v1
+ANN-0462,Reliance,High,The cited paper supports a specific factual claim about how microRNAs regulate gene expression.,gemini-3.6-flash,ams560-citation-v1
+ANN-0463,Reliance,High,The citation is used to support a specific factual claim regarding the identification of siRNAs in infected cells and transgenic plants.,gemini-3.6-flash,ams560-citation-v1
+ANN-0464,Reliance,High,The cited work directly supports a specific factual claim regarding the predicted number of targets for an average miRNA.,gemini-3.6-flash,ams560-citation-v1
+ANN-0465,Reliance,High,The citation supports a specific factual claim regarding HCV life cycle activities activating NF-kB via calcium signaling and ROS.,gemini-3.6-flash,ams560-citation-v1
+ANN-0466,Reliance,High,"The citation directly supports specific factual claims regarding CD44v6's role in apoptosis resistance, drug efflux, and tumor cell motility.",gemini-3.6-flash,ams560-citation-v1
+ANN-0467,Reliance,High,The citation is used to support a specific factual claim regarding the mechanisms by which HIF-1 promotes BCSCs and cancer progression.,gemini-3.6-flash,ams560-citation-v1
+ANN-0468,Reliance,High,The citation is used to support a specific factual claim that miRNAs are aberrantly expressed in different types of tumors.,gemini-3.6-flash,ams560-citation-v1
+ANN-0469,Unclear / Insufficient Context,High,"The sentence lacks an explicit citation marker or direct reference to the cited work, making the citation relationship impossible to confidently determine.",gemini-3.6-flash,ams560-citation-v1
+ANN-0470,Reliance,High,The citation supports a specific factual claim regarding the role of visceral adipose tissue-derived TNF-a in obesity-related chronic inflammation.,gemini-3.6-flash,ams560-citation-v1
+ANN-0471,Reliance,High,The citation directly supports a specific factual claim about the biological mechanism of mature microRNA guiding the RNA-induced silencing complex.,gemini-3.6-flash,ams560-citation-v1
+ANN-0472,Reliance,High,The citation supports a specific factual claim regarding GPA1-mediated negative control of H2O2 production.,gemini-3.6-flash,ams560-citation-v1
+ANN-0473,Reliance,High,The citation is used to support specific factual claims regarding the biological effects and pathways affected by curcumin treatment.,gemini-3.6-flash,ams560-citation-v1
+ANN-0474,Reliance,High,The citation supports a specific factual claim describing experimental findings from the cited work.,gemini-3.6-flash,ams560-citation-v1
+ANN-0475,Reliance,High,The citation supports a specific factual claim regarding the presence of extracellular and circulating miRNAs in body fluids of cancer patients.,gemini-3.6-flash,ams560-citation-v1
+ANN-0476,Reliance,High,The citation directly supports a specific factual claim regarding the recognized classification of macrophages into M1 and M2 types.,gemini-3.6-flash,ams560-citation-v1
+ANN-0477,Reliance,High,The citation directly supports a specific factual claim regarding the demonstration of transposon-derived conventional miRNAs in Arabidopsis.,gemini-3.6-flash,ams560-citation-v1
+ANN-0478,Reliance,High,The citation context states a specific factual and mechanistic claim regarding how the gene acts as a tumor suppressor.,gemini-3.6-flash,ams560-citation-v1
+ANN-0479,Reliance,High,The citation supports the specific factual claim that p68 enhances the activity of the estrogen receptor.,gemini-3.6-flash,ams560-citation-v1
+ANN-0480,Reliance,High,The citation context uses the cited work's findings from a specific patient cohort to confirm the study's results.,gemini-3.6-flash,ams560-citation-v1
+ANN-0481,Reliance,High,The citation is used to support a specific factual claim regarding the mechanism of action of histone deacetylase inhibitors.,gemini-3.6-flash,ams560-citation-v1
+ANN-0482,Reliance,High,The citation supports a specific factual claim detailing the biological process of pre-miRNA cleavage by Dicer and maturation.,gemini-3.6-flash,ams560-citation-v1
+ANN-0483,Critique,High,"The context explicitly identifies a limitation in the cited studies, noting that they failed to examine CRC patients according to disease stage.",gemini-3.6-flash,ams560-citation-v1
+ANN-0484,Reliance,High,The citation is used to support a specific factual claim regarding miR-30d sensitizing ATC cells to cisplatin.,gemini-3.6-flash,ams560-citation-v1
+ANN-0485,Reliance,High,The citation is used to support a specific factual claim regarding miRNA binding to the 3' non-coding region of target mRNA.,gemini-3.6-flash,ams560-citation-v1
+ANN-0486,Unclear / Insufficient Context,High, The citation context is fragmentary and missing the preceding statement that citations 17 and 18 support.,gemini-3.6-flash,ams560-citation-v1
+ANN-0487,Reliance,High,The citation context attributes a specific factual finding regarding islet protection against apoptosis and impaired function to the cited work.,gemini-3.6-flash,ams560-citation-v1
+ANN-0488,Reliance,High,The citing paper adopts an in vitro reperfusion injury procedure directly from the cited study.,gemini-3.6-flash,ams560-citation-v1
+ANN-0489,Reliance,High,The citation is used as evidence to support a specific factual claim regarding the involvement of RNA species in plant long-distance signaling.,gemini-3.6-flash,ams560-citation-v1
+ANN-0490,Critique,High,The citing text explicitly states that its data do not support the findings presented in the cited publication.,gemini-3.6-flash,ams560-citation-v1
+ANN-0491,Mention,High, The cited paper is used as a general reference to illustrate that numerous studies exist on miRNAs in carcinogenesis.,gemini-3.6-flash,ams560-citation-v1
+ANN-0492,Mention,High,The citation is part of a broad literature list establishing that experimental studies have identified regulatory ncRNAs in mammalian cells.,gemini-3.6-flash,ams560-citation-v1
+ANN-0493,Reliance,High,The citation is used to support a specific factual claim regarding the function of the 26S proteasome.,gemini-3.6-flash,ams560-citation-v1
+ANN-0494,Unclear / Insufficient Context,High,"The citation context is fragmentary and incomplete, making it impossible to determine the relationship to the cited paper.",gemini-3.6-flash,ams560-citation-v1
+ANN-0495,Reliance,High,The citation supports a specific factual claim that clinical development of certain AKT inhibitors was stopped due to toxic side effects.,gemini-3.6-flash,ams560-citation-v1
+ANN-0496,Mention,High,The citation is used as a general background reference to establish that prior studies have examined microRNA roles in biological processes.,gemini-3.6-flash,ams560-citation-v1
+ANN-0497,Reliance,High,The cited work is used to support specific factual claims regarding gastric cancer statistics and the role of angiogenesis in its progression.,gemini-3.6-flash,ams560-citation-v1
+ANN-0498,Reliance,High,The citation provides evidence/support for specific factual claims regarding the expansion and regulatory role of the PPR family in plant organelles.,gemini-3.6-flash,ams560-citation-v1
+ANN-0499,Reliance,High,The citation is part of a group supporting a specific factual claim regarding miRNA involvement in cancer pathogenesis and chemotherapeutic drug resistance.,gemini-3.6-flash,ams560-citation-v1
+ANN-0500,Reliance,High,The citation is used to support a specific factual claim regarding the involvement of lncRNAs in human cancer pathogenesis.,gemini-3.6-flash,ams560-citation-v1
+ANN-0501,Reliance,High,The citation is used to support a specific factual claim regarding the degradation of the miRNA* passenger strand on Argonaute proteins.,gemini-3.6-flash,ams560-citation-v1
+ANN-0502,Reliance,High,The citation context makes a specific factual claim regarding the role of p68 and p72 helicases in processing pri-miRNA based on the cited work.,gemini-3.6-flash,ams560-citation-v1
+ANN-0503,Reliance,High,The citation directly supports a specific factual claim regarding differentially expressed miRNAs identified in papillary thyroid carcinoma.,gemini-3.6-flash,ams560-citation-v1
+ANN-0504,Reliance,High,The context uses the cited work to support a specific factual claim regarding the versatility of miR-200 family members.,gemini-3.6-flash,ams560-citation-v1
+ANN-0505,Reliance,High,The citation context cites a specific factual finding from the cited work regarding miR-145's effect on cell invasion and motility.,gemini-3.6-flash,ams560-citation-v1
+ANN-0506,Mention,High,The citation is used generally to situate prior literature regarding microRNA expression changes without relying on specific findings or detailed results.,gemini-3.6-flash,ams560-citation-v1
+ANN-0507,Reliance,High,The citation supports a specific factual claim about the role of Prdm16 expression in beige adipocyte development and metabolic disease.,gemini-3.6-flash,ams560-citation-v1
+ANN-0508,Unclear / Insufficient Context,High,"The citation context sentence is truncated and incomplete, ending mid-word ('malignanc').",gemini-3.6-flash,ams560-citation-v1
+ANN-0509,Reliance,High,The citation supports a specific factual claim identifying particular microRNAs as proangiogenic.,gemini-3.6-flash,ams560-citation-v1
+ANN-0510,Reliance,High,The cited paper supports the specific factual claim that stem cell therapy has been clinically applied to Parkinson's disease.,gemini-3.6-flash,ams560-citation-v1
+ANN-0511,Reliance,High,The citation is part of a group supporting a specific factual claim regarding the demonstration of dsRNA-induced gene knockdown across various organisms.,gemini-3.6-flash,ams560-citation-v1
+ANN-0512,Reliance,High,The citation supports a specific factual claim that siRNA targeting protein coding areas of HCV can inhibit virus replication and expression.,gemini-3.6-flash,ams560-citation-v1
+ANN-0513,Reliance,High,The citation supports a specific factual claim regarding the difference between extracellular vesicle RNA profiles and their originating cellular RNA profiles.,gemini-3.6-flash,ams560-citation-v1
+ANN-0514,Reliance,High,The citation is used to support a specific factual claim regarding the role of DDR1 in the induction of MMP expression.,gemini-3.6-flash,ams560-citation-v1
+ANN-0515,Reliance,High,The citation supports a specific factual claim regarding the cell-line-dependent nature of DNA methylation effects in miRNAs.,gemini-3.6-flash,ams560-citation-v1
+ANN-0516,Reliance,High,The citation directly supports a specific factual claim regarding the effects of VEGF on tumor cell migration and infiltration.,gemini-3.6-flash,ams560-citation-v1
+ANN-0517,Reliance,High,The citation directly supports a specific factual claim stating that EMT is a crucial step during cancer cell metastasis.,gemini-3.6-flash,ams560-citation-v1
+ANN-0518,Reliance,High,The citation supports a specific factual claim regarding the role of exosomes in facilitating disease spread via delivery of pathogenic proteins or genetic material.,gemini-3.6-flash,ams560-citation-v1
+ANN-0519,Reliance,High,The citation is used to support specific factual claims regarding miRNA function and small dsRNAs directing DNA methylation in plants.,gemini-3.6-flash,ams560-citation-v1
+ANN-0520,Mention,High,The citation is used to indicate that prior literature exists on lncRNA functions in cell cycle and differentiation without relying on a specific finding.,gemini-3.6-flash,ams560-citation-v1
+ANN-0521,Reliance,High,The citation is used to support a specific definition and factual claim regarding the characteristics of epithelial-mesenchymal transition (EMT).,gemini-3.6-flash,ams560-citation-v1
+ANN-0522,Reliance,High,The citing text adopts a specific scoring methodology for evaluating tumor size directly from the cited work.,gemini-3.6-flash,ams560-citation-v1
+ANN-0523,Reliance,High,The citation supports a specific factual claim regarding the identification of exosomes in various biofluids.,gemini-3.6-flash,ams560-citation-v1
+ANN-0524,Reliance,High,The context sentence relies on the cited work to support a specific factual claim regarding an experimental procedure and patient training protocol.,gemini-3.6-flash,ams560-citation-v1
+ANN-0525,Reliance,High,The citation supports a specific factual claim stating that miRNA biogenesis is regulated at every level.,gemini-3.6-flash,ams560-citation-v1
+ANN-0526,Reliance,High,The citing sentence relies on a specific finding from the cited paper to explain an experimental observation.,gemini-3.6-flash,ams560-citation-v1
+ANN-0527,Reliance,High, The citations support a specific factual claim regarding ANGPTL4 knockdown impairing extravasation and lung metastasis.,gemini-3.6-flash,ams560-citation-v1
+ANN-0528,Reliance,High,The cited work is used to support a specific factual description of the multi-step process of tumor metastasis.,gemini-3.6-flash,ams560-citation-v1
+ANN-0529,Reliance,High,The citation is used to support a specific factual claim that overlapping molecular signaling regulates both stem cells and malignant progression.,gemini-3.6-flash,ams560-citation-v1
+ANN-0530,Reliance,High,The citation is used as part of a group of references supporting a specific factual claim regarding the limitations of geldanamycins.,gemini-3.6-flash,ams560-citation-v1
+ANN-0531,Reliance,High, The citation supports a specific factual claim regarding the percentage of genes regulated by the Keap1-Nrf2-ARE signaling system.,gemini-3.6-flash,ams560-citation-v1
+ANN-0532,Unclear / Insufficient Context,High,The context is a table-like fragment that lacks sentence structure and sufficient information to determine the citation relationship.,gemini-3.6-flash,ams560-citation-v1
+ANN-0533,Reliance,High,The citation is used to support a specific factual definition of autophagy.,gemini-3.6-flash,ams560-citation-v1
+ANN-0534,Reliance,High,The citation is used to support a specific factual claim regarding the research focus on antisense-mediated inhibition of oncogenic miRNAs.,gemini-3.6-flash,ams560-citation-v1
+ANN-0535,Mention,High,The cited paper is listed generally as a review for further reading on miRNAs in cancer and metastasis without supporting a specific factual claim.,gemini-3.6-flash,ams560-citation-v1
+ANN-0536,Reliance,High,The citing paper explicitly uses a method (comparative CT method) taken from the cited work.,gemini-3.6-flash,ams560-citation-v1
+ANN-0537,Reliance,High,The citation is used to support a specific factual claim that AGO1 is involved in PTGS and viral resistance.,gemini-3.6-flash,ams560-citation-v1
+ANN-0538,Reliance,High,The citation supports a specific factual claim regarding the role of let-7 reduction in cancer cell de-differentiation during early carcinogenesis.,gemini-3.6-flash,ams560-citation-v1
+ANN-0539,Critique,High,The context explicitly qualifies the scope of the cited studies by pointing out that their findings relied on overexpressing BCL11B.,gemini-3.6-flash,ams560-citation-v1
+ANN-0540,Reliance,High,"The citation directly supports a specific factual claim about miR-221/222 expression, TIMP3 repression, and growth factor signaling in tamoxifen-resistant breast cancer cells.",gemini-3.6-flash,ams560-citation-v1
+ANN-0541,Reliance,High,The citation supports a specific factual claim regarding interaction with and modulation of steroidogenic factor 1.,gemini-3.6-flash,ams560-citation-v1
+ANN-0542,Mention,High,The cited paper is listed generally as a prior review where readers can find further information on autophagy signaling.,gemini-3.6-flash,ams560-citation-v1
+ANN-0543,Reliance,High,The citation is used to support a specific factual claim regarding circRNAs having biological functions and acting as disease biomarkers.,gemini-3.6-flash,ams560-citation-v1
+ANN-0544,Reliance,High,"The citation is used to support a specific factual claim regarding the activation mechanisms of the target pathway by hormones, cytokines, and metformin.",gemini-3.6-flash,ams560-citation-v1
+ANN-0545,Reliance,High,The citation is used to support specific factual claims regarding the molecular structure and functional domains of α-synuclein.,gemini-3.6-flash,ams560-citation-v1
+ANN-0546,Reliance,High,"The citation is used to support a specific factual finding regarding olanzapine's effect on rat brain AA turnover, COX activity, and PGE2 levels.",gemini-3.6-flash,ams560-citation-v1
+ANN-0547,Mention,High,"The sentence acknowledges what the cited study analyzed, situating it in the literature without materially relying on a specific finding, method, or factual claim.",gemini-3.6-flash,ams560-citation-v1
+ANN-0548,Reliance,High,The citation context uses specific experimental findings and factual claims from the cited study regarding miR-221 overexpression and tumor development.,gemini-3.6-flash,ams560-citation-v1
+ANN-0549,Reliance,High,The citation directly supports a specific factual claim regarding the phosphorylation mechanism of FOXO family members by AKT.,gemini-3.6-flash,ams560-citation-v1
+ANN-0550,Reliance,High,The citation supports a specific factual claim regarding human clinical trials employing chloroquine or hydroxychloroquine for autophagy inhibition.,gemini-3.6-flash,ams560-citation-v1
+ANN-0551,Reliance,High,"The citation supports the specific factual claim that MMPs are EMT-associated proteins involved in the EMT, invasion, and metastasis of colorectal cancer cells.",gemini-3.6-flash,ams560-citation-v1
+ANN-0552,Reliance,High,The citation is used to support the factual statement identifying DNA methylation as one of the specific mechanisms involved.,gemini-3.6-flash,ams560-citation-v1
+ANN-0553,Unclear / Insufficient Context,High,"The citation context is incomplete and malformed, cutting off mid-sentence around the target citation.",gemini-3.6-flash,ams560-citation-v1
+ANN-0554,Reliance,High,The citation directly supports a specific factual claim that MiR-199a is upregulated and associated with gastric cancer progression.,gemini-3.6-flash,ams560-citation-v1
+ANN-0555,Reliance,High,The citation supports a specific factual claim regarding ATP depletion and PTEN subcellular mislocalization.,gemini-3.6-flash,ams560-citation-v1
+ANN-0556,Reliance,High,The citation is used to support the specific factual claim that BCSCs display chemoresistance in animal models.,gemini-3.6-flash,ams560-citation-v1
+ANN-0557,Reliance,High,The citation supports a specific factual claim regarding the role of lncRNAs in tumorigenesis via ceRNA networks.,gemini-3.6-flash,ams560-citation-v1
+ANN-0558,Reliance,High,The citing text adopts a specific method or protocol for inhibitor treatment from the cited work.,gemini-3.6-flash,ams560-citation-v1
+ANN-0559,Reliance,High,The citation is used to support a specific factual claim regarding the percentage of lung cancers with high MDM2 expression.,gemini-3.6-flash,ams560-citation-v1
+ANN-0560,Reliance,High,The citing paper adopts specific procedures and methods for DNA extraction and bisulfite analysis from the cited work.,gemini-3.6-flash,ams560-citation-v1
+ANN-0561,Reliance,High,The citation is used to support a specific factual claim regarding the therapeutic protective mechanisms of resveratrol by directing the reader to a review of the evidence.,gemini-3.6-flash,ams560-citation-v1
+ANN-0562,Reliance,High,The citation supports a specific factual claim regarding the role of specific miRNAs in HCC progression and their utility as biomarkers.,gemini-3.6-flash,ams560-citation-v1
+ANN-0563,Reliance,High,The citation supports a specific factual claim regarding the multistep process and genomic alterations involved in HCC.,gemini-3.6-flash,ams560-citation-v1
+ANN-0564,Reliance,High,The cited work supports specific factual claims regarding the delivery limitations and high cost of synthetic miRNA transfection.,gemini-3.6-flash,ams560-citation-v1
+ANN-0565,Mention,High,The cited work is cited as a general example of antisense lncRNAs playing roles in tumor gene networks.,gemini-3.6-flash,ams560-citation-v1
+ANN-0566,Reliance,High,The citation is used to support a specific factual claim about various delivery methods investigated for microRNA delivery.,gemini-3.6-flash,ams560-citation-v1
+ANN-0567,Reliance,High,The citation directly supports a specific factual claim regarding the domain structure and properties of the RRS1-R protein.,gemini-3.6-flash,ams560-citation-v1
+ANN-0568,Reliance,High,The context relies on the cited work to support the specific factual claim that Skp2 is a recently identified substrate of AKT-1.,gemini-3.6-flash,ams560-citation-v1
+ANN-0569,Reliance,High,"The citation supports a specific factual claim regarding BMMSC responses to growth factors, adhesion molecules, and chemokines.",gemini-3.6-flash,ams560-citation-v1
+ANN-0570,Reliance,High,The citation is used to support a specific factual claim regarding the upregulation of HOTAIR in breast and hepatocellular carcinomas.,gemini-3.6-flash,ams560-citation-v1
+ANN-0571,Reliance,High,The citation supports the specific factual claim that YAP1 is a prognosticator for certain cancers.,gemini-3.6-flash,ams560-citation-v1
+ANN-0572,Reliance,High,The citation supports a specific factual claim about miR-290~295 targeting Rbl2 to regulate DNA methylation.,gemini-3.6-flash,ams560-citation-v1
+ANN-0573,Reliance,High,The citing paper directly relies on findings from the cited study to formulate its research hypothesis.,gemini-3.6-flash,ams560-citation-v1
+ANN-0574,Reliance,High,The citation is part of a group supporting a specific factual claim regarding how data on the cancer-preventive effects of grape polyphenols was generated.,gemini-3.6-flash,ams560-citation-v1
+ANN-0575,Reliance,High,The citation supports a specific factual claim that microRNAs participate in Notch pathway regulation in pancreatic cancer.,gemini-3.6-flash,ams560-citation-v1
+ANN-0576,Reliance,High,The citation is used to support a specific factual claim regarding the critical diagnostic and prognostic role of miR-21 in human gliomas.,gemini-3.6-flash,ams560-citation-v1
+ANN-0577,Reliance,High,The citation supports a specific factual claim regarding the role of miRNAs in interfering with cellular functions.,gemini-3.6-flash,ams560-citation-v1
+ANN-0578,Reliance,High,The citation supports a specific factual claim that the let-7 miRNA family is considered a global regulator of differentiation.,gemini-3.6-flash,ams560-citation-v1
+ANN-0579,Reliance,High,The context cites a specific empirical finding from the cited work to support a factual statement about melatonin reducing ER stress.,gemini-3.6-flash,ams560-citation-v1
+ANN-0580,Reliance,High,The cited work supports the specific factual claim that Cdk1 is a key cell cycle regulator.,gemini-3.6-flash,ams560-citation-v1
+ANN-0581,Unclear / Insufficient Context,High,"The context sentence lacks a clear citation marker or explicit reference to the cited paper, making the relationship ambiguous.",gemini-3.6-flash,ams560-citation-v1
+ANN-0582,Reliance,High,The citation supports a specific factual claim regarding the establishment of cell polarity via specific kinases.,gemini-3.6-flash,ams560-citation-v1
+ANN-0583,Reliance,High,The citation context relies on the cited work to support a specific factual claim regarding miR-124 targeting PIK3CA in hepatocellular carcinoma.,gemini-3.6-flash,ams560-citation-v1
+ANN-0584,Reliance,High,The citation supports a specific factual claim that the cited gene/protein is required for transgene RNA silencing.,gemini-3.6-flash,ams560-citation-v1
+ANN-0585,Unclear / Insufficient Context,High,The context sentence lacks a clear citation marker connecting the statement to the specific cited work on AGC3 kinases and PIN phosphorylation.,gemini-3.6-flash,ams560-citation-v1
+ANN-0586,Reliance,High,The citation supports a specific factual claim that LKB1 is the primary kinase phosphorylating AMPK during energy stress across metazoans.,gemini-3.6-flash,ams560-citation-v1
+ANN-0587,Reliance,High,The context cites a specific finding from the cited work about miR125b regulating the G1/S transition via E2F3 to support its argument.,gemini-3.6-flash,ams560-citation-v1
+ANN-0588,Mention,High,The citation is used as a grouped reference to establish that prior efforts to design synthetic Hsp90 inhibitors exist in the literature.,gemini-3.6-flash,ams560-citation-v1
+ANN-0589,Reliance,High,The context cites a specific empirical result from the cited study regarding SATB1 occupancy and clustering at the MHC locus to support a factual claim.,gemini-3.6-flash,ams560-citation-v1
+ANN-0590,Reliance,High,The citation supports a specific factual claim regarding the reduced PSII/PSI ratio typical in certain mutants.,gemini-3.6-flash,ams560-citation-v1
+ANN-0591,Reliance,High,The citation directly supports a specific factual claim regarding the effects of ALKBH5 knockdown on tumor formation and NANOG expression.,gemini-3.6-flash,ams560-citation-v1
+ANN-0592,Reliance,High,"The citation is used to support a specific definition and factual claim regarding the origin, size, and nature of exosomes.",gemini-3.6-flash,ams560-citation-v1
+ANN-0593,Reliance,High,The citation is used to support a specific factual claim regarding the loss of RNA silencing suppression activity.,gemini-3.6-flash,ams560-citation-v1
+ANN-0594,Reliance,High,The citation is used to support a specific factual claim regarding the definition and nature of virulence factors versus fitness factors.,gemini-3.6-flash,ams560-citation-v1
+ANN-0595,Reliance,High,The citation is used as part of a group to support a specific factual claim regarding tumour EVs as non-invasive cancer biomarkers.,gemini-3.6-flash,ams560-citation-v1
+ANN-0596,Reliance,High,The citation supports a specific factual claim that the canonical molecular machinery involved in metastasis has been identified.,gemini-3.6-flash,ams560-citation-v1
+ANN-0597,Reliance,High,The citation supports a specific factual hypothesis regarding the role of sirtuins in mediating protective effects.,gemini-3.6-flash,ams560-citation-v1
+ANN-0598,Unclear / Insufficient Context,High,"The citation context is fragmentary and incomplete, lacking sufficient sentence structure to interpret the citation relationship.",gemini-3.6-flash,ams560-citation-v1
+ANN-0599,Reliance,High,"The citation supports a specific factual claim regarding plant substances inhibiting skin carcinogenesis, which constitutes Reliance under the guidelines.",gemini-3.6-flash,ams560-citation-v1
+ANN-0600,Reliance,High,The citation is used to support a specific factual claim regarding p53 inactivation in human cancers.,gemini-3.6-flash,ams560-citation-v1
