@@ -1,0 +1,47 @@
+{
+  "note": "Sample data transcribed from db/README.md, reports/db_report_section.md, and annotation/ancestry_edges.csv. Fields those sources do not record are left empty. Use RETRACTGRAPH_SOURCE=postgres for real results.",
+  "queryable": ["10.1038/nrc1840", "10.1038/oby.2006.71"],
+  "papers": [
+    {
+      "doi": "10.1038/nrc1840",
+      "title": "Oncomirs — microRNAs with a role in cancer",
+      "journal": "Nature Reviews Cancer",
+      "is_retracted": null
+    },
+    {
+      "doi": "10.1038/oby.2006.71",
+      "title": null,
+      "is_retracted": null
+    },
+    {
+      "doi": "10.1073/pnas.0509603102",
+      "title": "The role of microRNA genes in papillary thyroid carcinoma."
+    },
+    {
+      "doi": "10.1172/jci22758",
+      "title": "The RET/PTC-RAS-BRAF linear signaling cascade...",
+      "is_retracted": true,
+      "severity": "MEDIUM"
+    }
+  ],
+  "ancestry": [
+    {
+      "source_doi": "10.1038/nrc1840",
+      "retracted_doi": "10.1172/jci22758",
+      "hop": 2,
+      "via_doi": "10.1073/pnas.0509603102",
+      "via_intent": "Critique",
+      "classified_intent": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "10.1038/nrc1840",
+      "cited": "10.1073/pnas.0509603102",
+      "intent": "Critique",
+      "sentences": [
+        "found that patients with papillary thyroid carcinomas showed decreased  KIT  transcript and protein levels and reciprocally increased levels of miR-221, miR-222, and miR-146 in the tumours, implicating that these miRNAs act as oncogenes in this settin"
+      ]
+    }
+  ]
+}

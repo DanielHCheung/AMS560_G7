@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RetractGraph — Retraction Ancestry Tracker</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>RetractGraph</h1>
+    <p>Trace a biomedical paper two citations back and see which retracted papers it reaches, and how each citation uses them.</p>
+  </header>
+
+  <main>
+    <p id="source-banner" class="banner" hidden></p>
+
+    <section aria-labelledby="lookup-heading" class="panel">
+      <h2 id="lookup-heading">Look up a paper</h2>
+      <form id="lookup-form" class="lookup">
+        <label for="doi-input">DOI</label>
+        <div class="lookup-row">
+          <input id="doi-input" name="doi" type="text" placeholder="10.1038/nrc1840" autocomplete="off" spellcheck="false" required>
+          <button type="submit">Trace</button>
+        </div>
+      </form>
+      <div class="presets">
+        <span class="presets-label">Demo papers</span>
+        <ul id="preset-list"></ul>
+      </div>
+      <p id="lookup-error" class="error" role="alert" hidden></p>
+    </section>
+
+    <section id="results" aria-live="polite" hidden>
+      <article id="paper-card" class="panel paper-card"></article>
+
+      <div class="panel">
+        <fieldset class="mode-toggle">
+          <legend>Mode</legend>
+          <label><input type="radio" name="mode" value="graph"> Graph-only</label>
+          <label><input type="radio" name="mode" value="context" checked> Context-aware</label>
+        </fieldset>
+        <p id="mode-help" class="muted"></p>
+
+        <div id="summary" class="summary"></div>
+        <div id="removed" class="removed" hidden></div>
+        <ol id="path-list" class="path-list"></ol>
+      </div>
+
+      <aside id="evidence" class="panel evidence" aria-labelledby="evidence-heading" hidden>
+        <h2 id="evidence-heading">Citation evidence</h2>
+        <div id="evidence-body"></div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
