@@ -21,14 +21,13 @@ Both modes are implemented in **PostgreSQL** (primary) and **Neo4j** (comparison
 ```
 db/
 ├── README.md                  ← you are here
-├── SESSION_NOTES.md           ← full session log, all decisions, all results
 ├── compare_benchmark.py       ← side-by-side Neo4j vs PostgreSQL comparison
 │
 ├── postgres/
 │   ├── schema.sql             ← 3 tables + baseline indexes (run once)
 │   ├── import_data.py         ← loads all 4 data files into PostgreSQL
 │   ├── queries.sql            ← Mode 1, Mode 2, risk score reference queries
-│   ├── optimize.sql           ← 5-phase optimization script (run in order)
+│   ├── optimize.sql           ← 6-phase optimization script (run in order)
 │   ├── benchmark.py           ← latency benchmark, appends to benchmark_log.csv
 │   └── benchmark_log.csv      ← full latency history across all sessions
 │
@@ -156,8 +155,8 @@ Deduplication: for the same (source, retracted) pair, the shortest hop wins (hop
 | Retracted papers | 1,000 |
 | Citation edges | 2,153,961 (PG) / 2,087,602 (Neo4j) |
 | Context sentences | 1,700,304 |
-| Materialized view rows | 8,725 |
-| Edges with classified_intent | 3,469 |
+| Materialized view rows | 8,725 total; 8,636 valid (89 rows have source_doi='NaN') |
+| Edges with classified_intent | 4,057 |
 
 The paper count difference between PG and Neo4j is because Neo4j filters out rows where `source_doi = 'NaN'` (bad data from the source dataset - papers with no DOI). PostgreSQL stores them but they don't affect real queries.
 
@@ -165,7 +164,7 @@ The paper count difference between PG and Neo4j is because Neo4j filters out row
 
 ## Optimization story (the latency curve)
 
-### PostgreSQL - 5 phases
+### PostgreSQL - 6 phases
 
 | Phase | What | Key file | Result |
 |---|---|---|---|
@@ -174,6 +173,7 @@ The paper count difference between PG and Neo4j is because Neo4j filters out row
 | 3 | `retracted_ancestry` materialized view | `optimize.sql` | Pre-computed ancestry - query becomes single index scan |
 | 4 | `CLUSTER` + `VACUUM ANALYZE` | `optimize.sql` | Physical disk layout matches index access pattern |
 | 5 | Intent index (partial) | `optimize.sql` | Fast Mode 2 filtering once classified_intent is populated |
+| 6 | Unique index on `retracted_ancestry(source_doi, retracted_doi)` | `optimize.sql` | Enables `REFRESH MATERIALIZED VIEW CONCURRENTLY` - live refreshes no longer block queries |
 
 ### Neo4j - 4 phases
 
@@ -203,52 +203,55 @@ The paper count difference between PG and Neo4j is because Neo4j filters out row
 | Baseline CTE (pre-optimization) | 11-ancestor | 3.69ms | 2.53ms | First measurement, cold cache |
 | Baseline CTE (post-CLUSTER) | 11-ancestor | 11.79ms | 11.56ms | Warm re-run |
 | Baseline CTE | 0-ancestor control | 10.76ms | **153.63ms** | Traverses ~75K hop-2 edges for zero result |
-| **Optimized (mat. view + labels)** | 11-ancestor | **0.29ms** | **0.28ms** | **13x speedup** |
-| **Optimized** | 7-ancestor | **0.24ms** | **0.29ms** | **10x speedup** |
-| **Optimized** | 0-ancestor control | **0.18ms** | **0.22ms** | **698x speedup** |
+| **Optimized (mat. view + labels)** | 11-ancestor | **0.34ms** | **0.48ms** | **5-11x speedup** |
+| **Optimized** | 7-ancestor | **0.34ms** | **0.31ms** | **7x speedup** |
+| **Optimized** | 0-ancestor control | **0.26ms** | **0.25ms** | **615x speedup** |
 
-The worst-case speedup (698x) tells the optimization story. A paper with zero retracted ancestors forces the CTE to traverse ~75,000 hop-2 edges and return nothing. The materialized view returns in 0.18ms because papers with no retracted ancestry simply don't exist in the view - it's an absent-key lookup.
+The worst-case speedup (615x) tells the optimization story. A paper with zero retracted ancestors forces the CTE to traverse ~75,000 hop-2 edges and return nothing. The materialized view returns in 0.25ms because papers with no retracted ancestry simply don't exist in the view - it's an absent-key lookup.
 
 ### Cross-DB comparison (both optimized, with live intent labels)
 
 | Test paper | Neo4j Mode 1 | Neo4j Mode 2 | PG Mode 1 | PG Mode 2 | PG speedup |
 |---|---|---|---|---|---|
-| 11-ancestor | 2.20ms | 1.60ms | 0.29ms | 0.28ms | **7-8x** |
-| 7-ancestor | 1.29ms | 1.57ms | 0.24ms | 0.29ms | **5x** |
-| 0-ancestor control | 1.37ms | 1.34ms | 0.18ms | 0.22ms | **6-8x** |
+| 11-ancestor | 3.35ms | 2.94ms | 0.34ms | 0.48ms | **6-10x** |
+| 7-ancestor | 2.21ms | 2.32ms | 0.34ms | 0.31ms | **6-7x** |
+| 0-ancestor control | 1.80ms | 1.74ms | 0.26ms | 0.25ms | **7x** |
 
-PostgreSQL's materialized view outperforms Neo4j's pre-computed relationships by 5-8x. Both systems are well within the interactive sub-500ms target.
+PostgreSQL's materialized view outperforms Neo4j's pre-computed relationships by 6-10x. Both systems are well within the interactive sub-500ms target.
 
 ---
 
 ## Mode 1 vs Mode 2 research finding
 
-Intent labels were loaded from the nimble-v3 NLP model run over 8,210 ancestry-relevant context sentences.
+Intent labels were loaded from the final TF-IDF + logistic regression NLP classifier (trained on 390 human-annotated citation contexts from the gold v2.1 adjudicated label set).
 
-**Edge-level label distribution (4,100 labeled edges):**
+**Edge-level label distribution (4,057 classified edges; % of classified only):**
 
 | Label | Edges | % |
 |---|---|---|
-| Mention | 2,029 | 49% |
-| Reliance | 1,417 | 35% |
-| Critique | **23** | **0.6%** |
-| NULL (Unclear) | 631 | 15% |
+| Mention | 3,376 | 83% |
+| Reliance | 638 | 16% |
+| Critique | **43** | **1%** |
+| NULL (Unclear / unclassified) | 4,579 | - |
 
-**Mode 1 vs Mode 2 impact across all 4,866 queryable papers:**
+Of 8,636 valid ancestry edges, 4,057 received a non-NULL label; the remaining 4,579 are unclassified (kept in queries, intent_weight defaults to 0.75 - treated as neither Critique nor Reliance).
+
+**Mode 1 vs Mode 2 impact across 4,865 queryable papers:**
 
 | Metric | Value |
 |---|---|
-| Papers where Mode 2 differs | **32 (0.7%)** |
-| Papers fully exonerated by Mode 2 | **7** |
-| Total ancestry edges filtered by Mode 2 | 35 out of 8,725 (0.4%) |
+| Papers where Mode 2 differs from Mode 1 | **53 (1.1%)** |
+| Papers fully exonerated by Mode 2 | **29** |
+| Ancestry edges filtered by Mode 2 | 55 of 8,636 (0.6%) |
 
-**Best demo case - `10.1371/journal.ppat.1004082`**
-("HIV and HCV Activate the Inflammasome in Monocytes and Macrophages"):
-- Mode 1: **3 retracted ancestors** → paper flagged as potentially contaminated
+**Best demo case - `10.1038/nrc1840`**
+("Oncomirs - microRNAs with a role in cancer", Nature Reviews Cancer):
+- Mode 1: **1 retracted ancestor** → paper flagged as potentially contaminated
 - Mode 2: **0 retracted ancestors** → paper fully exonerated
-- Reason: Paper explicitly criticized the retracted Hepatitis C work (MEDIUM severity). The hop-1 edge is labeled Critique; both hop-2 paths flow through that Critique edge. Mode 2 correctly identifies zero contamination risk.
+- Path: `nrc1840` -[Critique, via_intent]-> `10.1073/pnas.0509603102` ("The role of microRNA genes in papillary thyroid carcinoma") -> RETRACTED: `10.1172/jci22758` ("The RET/PTC-RAS-BRAF linear signaling cascade...", MEDIUM severity)
+- Reason: The Oncomirs review explicitly criticized the PNAS papillary thyroid carcinoma paper. The hop-1 edge (nrc1840 → PNAS) is labeled Critique, so Mode 2 filters the entire ancestry path. Mode 2 correctly identifies zero contamination risk.
 
-**Interpretation:** The 0.7% divergence is consistent with literature (Hsiao & Schneider 2021 found only 5.4% of post-retraction citations acknowledge the retraction). The rare papers that critique retracted work are incorrectly flagged by graph-only systems - Mode 2 closes that gap.
+**Interpretation:** The 1.1% divergence is consistent with literature (Hsiao & Schneider 2021 found only 5.4% of post-retraction citations acknowledge the retraction). The rare papers that critique retracted work are incorrectly flagged by graph-only systems - Mode 2 closes that gap without measurable query overhead. The 29 fully exonerated papers would all be false positives in a graph-only system.
 
 ---
 
@@ -275,25 +278,20 @@ The original view only stored `e2.classified_intent` (mid→retracted intent). M
 ### 3. Neo4j Phase 4 AND vs OR logic
 The original Phase 4 Cypher marked hop-2 HAS_RETRACTED_ANCESTOR as Critique only if BOTH edges were Critique (AND logic). The correct behavior - matching the raw traversal and PostgreSQL - is OR: if EITHER edge is Critique, the contamination chain is broken. Fixed in optimize.cypher Phase 4.
 
+### 4. CTE risk score double-counting
+The reference risk score CTE in queries.sql used `UNION ALL` without deduplication. When the same ancestor is reachable via multiple hop-2 intermediaries, it appears once per path in the ancestry CTE, inflating the SUM proportionally (e.g., `jcp.24162` scored 6.3625 instead of the correct 4.1625). Fixed by adding a `deduped` CTE with `DISTINCT ON (cited_doi) ORDER BY cited_doi, hop ASC` before the final SELECT. Same root cause existed in queries.cypher for the risk score using `[:CITES*1..2]` path traversal - fixed by switching to pre-deduplicated `HAS_RETRACTED_ANCESTOR` relationships. The materialized view in optimize.sql uses `ROW_NUMBER()` deduplication and was always correct.
+
 ---
 
 ## Annotation pipeline
 
 To support Mode 2, citation context sentences need NLP labels (Reliance / Mention / Critique). Only context sentences that appear on retracted-ancestry paths matter - not the full 2.35M rows in the dataset.
 
-**Export (8,210 rows):**
-```
-data/ancestry_edges_to_annotate.csv
-```
-This file contains context sentences for the 4,100 unique ancestry-relevant citation edges, filtered and deduped. Exported using `db/postgres/optimize.sql`'s ancestry materialized view.
+**Human annotation:** 600 examples drawn from ancestry-relevant citation contexts were annotated by team members (Matt and Mahin), then adjudicated into a gold v2.1 label set. The adjudicated gold set split: 390 train / 60 val / 150 holdout. Final classifier: TF-IDF + logistic regression (`nlp/train_baseline.py`), trained on the 390-example gold training set. Holdout accuracy: 0.700, weighted F1: 0.692.
 
-**Annotated file (8,210 rows, nimble-v3 labels):**
-```
-ancestry_edges_annotated.csv  (project root)
-```
-The nimble-v3 NLP model labeled all 8,210 rows. Confidence median = 0.55 (model is uncertain on many rows). Human validation set (600 items): team repo `annotation/annotation_set_600.csv`.
+**Full inference:** `nlp/predict_baseline.py` ran the trained classifier over all ancestry-relevant context sentences, then aggregated per-edge using Critique-wins logic (any Critique context sentence makes the edge Critique). Result: 4,057 non-NULL labels loaded into `citation_edges.classified_intent`.
 
-**Aggregation to edge level:**
-- Multiple context rows per edge → aggregate with Critique-wins + best-confidence
-- Unclear / Insufficient Context → NULL (not a valid DB constraint value)
-- 4,100 edges labeled; 3,469 non-NULL loaded into `citation_edges.classified_intent`
+**Aggregation rule:**
+- Multiple context sentences per edge → Critique wins; otherwise highest-confidence label
+- "Unclear / Insufficient Context" predictions → loaded as NULL (kept in queries, treated as unclassified)
+- 4,057 non-NULL edges loaded; 4,579 edges remain NULL (unclassified)

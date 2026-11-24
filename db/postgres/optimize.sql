@@ -266,6 +266,11 @@ SELECT
             WHEN 'LOW'    THEN 0.3
             ELSE 0.5
         END * (1.0 / hop)
+        * CASE classified_intent
+            WHEN 'Reliance' THEN 1.0
+            WHEN 'Mention'  THEN 0.5
+            ELSE 0.75
+          END
     )::NUMERIC, 4)                            AS cumulative_risk_score
 FROM retracted_ancestry
 WHERE source_doi = '10.1002/jcp.24162'
@@ -275,10 +280,8 @@ WHERE source_doi = '10.1002/jcp.24162'
 GROUP BY source_doi;
 
 -- ── Refresh command (run when new data is loaded) ────────────
--- REFRESH MATERIALIZED VIEW CONCURRENTLY retracted_ancestry;
--- Note: CONCURRENTLY requires a unique index. Add one if needed:
--- CREATE UNIQUE INDEX idx_ancestry_unique
---     ON retracted_ancestry(source_doi, retracted_doi, hop);
+-- (requires unique index - see Phase 6)
+REFRESH MATERIALIZED VIEW retracted_ancestry;
 
 
 -- ============================================================
@@ -335,6 +338,28 @@ ANALYZE citation_edges;
 
 
 -- ============================================================
+-- PHASE 6 - Unique index for REFRESH CONCURRENTLY (Week 7)
+-- ============================================================
+-- PROBLEM: REFRESH MATERIALIZED VIEW CONCURRENTLY requires a
+-- unique index on the view. Without it, CONCURRENTLY fails and
+-- REFRESH blocks all queries during the refresh window.
+--
+-- FIX: (source_doi, retracted_doi) is guaranteed unique by the
+-- ROW_NUMBER() deduplication in the view definition (hop-1 wins).
+-- Adding the unique index unlocks CONCURRENTLY, allowing queries
+-- to continue against the old version while the new one builds.
+--
+-- Expected improvement: live data refreshes no longer block reads.
+-- ============================================================
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_ancestry_unique
+    ON retracted_ancestry(source_doi, retracted_doi);
+
+-- Use CONCURRENTLY for all future refreshes (non-blocking)
+REFRESH MATERIALIZED VIEW CONCURRENTLY retracted_ancestry;
+
+
+-- ============================================================
 -- SUMMARY - Expected latency curve (update each week)
 -- ============================================================
 -- Week | Graph size      | Mode 1 latency | Optimization applied
@@ -345,4 +370,5 @@ ANALYZE citation_edges;
 --   5  | full dataset    |  TBD           | Phase 3: materialized view
 --   6  | full dataset    |  <1ms          | Phase 4: CLUSTER + VACUUM
 --   7  | full dataset    |  <1ms          | Phase 5: intent index
+--   7  | full dataset    |  <1ms          | Phase 6: unique index (CONCURRENTLY)
 -- ============================================================

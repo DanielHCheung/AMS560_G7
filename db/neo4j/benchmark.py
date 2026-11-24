@@ -25,8 +25,8 @@ RUNS_PER_QUERY = 10                  # run each query 10x, take median
 
 # Test DOIs - large_sample_v1_1000 (Oct 2026)
 TEST_DOIS = [
-    "10.1002/jcp.24162",            # 18 retracted ancestors (5 hop-1, 13 hop-2) - primary
-    "10.1016/j.molcel.2009.08.017", # 17 retracted ancestors - secondary
+    "10.1002/jcp.24162",            # 11 retracted ancestors - primary
+    "10.1016/j.molcel.2009.08.017", # 7 retracted ancestors - secondary
     "10.1038/oby.2006.71",          # 0 retracted ancestors, 1254 edges - worst-case control
 ]
 

@@ -17,7 +17,12 @@ NEO4J_LOG    = Path(__file__).parent / "neo4j"    / "benchmark_log.csv"
 POSTGRES_LOG = Path(__file__).parent / "postgres" / "benchmark_log.csv"
 
 # Dataset: large_sample_v1_1000 (Oct 2026)
-GRAPH_DESC = "1,057,824 papers | 1,000 retracted | 2,153,961 edges"
+# PostgreSQL and Neo4j were loaded from different snapshots of the same source files:
+#   PostgreSQL: 1,057,824 papers | 2,153,961 edges (incl. 66,359 NaN-source edges)
+#   Neo4j:      1,132,249 papers | 2,087,602 edges (earlier data snapshot, NaN edges excluded)
+# Both instances agree on the 3 benchmark DOI ancestor counts (11 / 7 / 0) and on the
+# 8,636 pre-computed HAS_RETRACTED_ANCESTOR / retracted_ancestry rows.
+GRAPH_DESC = "PostgreSQL 1,057,824 papers | 1,000 retracted | 2,153,961 edges"
 
 DOI_LABELS = {
     "10.1002/jcp.24162":            "11-ancestor paper",

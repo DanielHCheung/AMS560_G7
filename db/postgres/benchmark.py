@@ -31,8 +31,8 @@ RUNS_PER_QUERY = 10
 # Updated for large_sample_v1_1000 (Oct 2026)
 # Old DOIs (small_sample_10): 10.1371/journal.pone.0319898, 10.1177/1559325820949797
 TEST_DOIS = [
-    "10.1002/jcp.24162",            # 5 hop-1 + 13 hop-2 = 18 retracted ancestors (primary)
-    "10.1016/j.molcel.2009.08.017", # 3 hop-1 retracted ancestors (secondary)
+    "10.1002/jcp.24162",            # 11 retracted ancestors (primary)
+    "10.1016/j.molcel.2009.08.017", # 7 retracted ancestors (secondary)
     "10.1038/oby.2006.71",          # 0 retracted ancestors, 1254 edges (control/stress)
 ]
 

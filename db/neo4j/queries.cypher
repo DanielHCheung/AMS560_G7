@@ -67,35 +67,41 @@ ORDER BY
     hop ASC;
 
 
-// ── Risk Score Query (Week 4+ after risk_score is populated) ─────────────────
-// Aggregates a cumulative reliance-risk score for the target paper
-// across all retracted paths. Higher score = higher concern.
+// ── Risk Score Query (uses pre-computed HAS_RETRACTED_ANCESTOR relationships) ──
+// Uses HAS_RETRACTED_ANCESTOR instead of path traversal. Path traversal with
+// [:CITES*1..2] matches the same ancestor multiple times when multiple intermediate
+// papers lead to it, inflating the cumulative risk score. HAS_RETRACTED_ANCESTOR is
+// pre-deduplicated (one row per source→ancestor pair, shortest hop wins - Phase 2).
+//
+// classified_intent on HAS_RETRACTED_ANCESTOR encodes intent for both path legs
+// (Phase 4 logic): hop-1 = direct edge intent; hop-2 = "Critique" if EITHER edge
+// is Critique, else last-edge intent. The Mode 2 filter and intent_weight are both
+// applied to this single property.
 
-MATCH path = (t:Paper {doi: $target_doi})-[rels:CITES*1..2]->(ancestor:Paper)
-WHERE ancestor.is_retracted = true
-  AND ALL(r IN relationships(path)
-          WHERE r.classified_intent IS NULL
-             OR r.classified_intent <> 'Critique')
-WITH
-    t,
-    ancestor,
-    length(path)    AS hop,
-    relationships(path) AS rels,
-    CASE ancestor.retraction_severity
-        WHEN 'HIGH'   THEN 1.0
-        WHEN 'MEDIUM' THEN 0.6
-        WHEN 'LOW'    THEN 0.3
-        ELSE 0.5
-    END AS severity_weight
+MATCH (t:Paper {doi: $target_doi})-[r:HAS_RETRACTED_ANCESTOR]->(ancestor:Paper)
+WHERE r.classified_intent IS NULL OR r.classified_intent <> 'Critique'
 RETURN
     t.doi                        AS queried_doi,
-    count(DISTINCT ancestor.doi) AS retracted_ancestors_found,
-    round(sum(severity_weight * (1.0 / hop)), 3) AS cumulative_risk_score,
+    count(ancestor)              AS retracted_ancestors_found,
+    round(sum(
+        CASE ancestor.retraction_severity
+            WHEN 'HIGH'   THEN 1.0
+            WHEN 'MEDIUM' THEN 0.6
+            WHEN 'LOW'    THEN 0.3
+            ELSE 0.5
+        END
+        * (1.0 / r.hop)
+        * CASE r.classified_intent
+            WHEN 'Reliance' THEN 1.0
+            WHEN 'Mention'  THEN 0.5
+            ELSE 0.75
+          END
+    ), 3) AS cumulative_risk_score,
     collect({
         doi:      ancestor.doi,
-        hop:      hop,
+        hop:      r.hop,
         severity: ancestor.retraction_severity,
-        intents:  [r IN rels | r.classified_intent]
+        intent:   r.classified_intent
     }) AS retracted_chain_details;
 
 

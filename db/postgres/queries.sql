@@ -122,6 +122,12 @@ ORDER BY
 
 
 -- ── Risk Score Query (after classified_intent is populated) ──────────────────
+-- DISTINCT ON deduplicates ancestors reachable via multiple paths: without dedup,
+-- an ancestor reachable through 4 intermediaries produces 4 rows and inflates the
+-- SUM 4x. This CTE-based query is for reference/development; use the materialized
+-- view query in optimize.sql for production. The two may differ by a small margin
+-- when multiple hop-2 paths carry different classified_intent values (non-deterministic
+-- tiebreaking differs between DISTINCT ON and the matview's ROW_NUMBER).
 WITH hop1 AS NOT MATERIALIZED (
     SELECT cited_doi, classified_intent, 1 AS hop
     FROM citation_edges
@@ -138,9 +144,15 @@ ancestry AS NOT MATERIALIZED (
     SELECT cited_doi, classified_intent, hop FROM hop1
     UNION ALL
     SELECT cited_doi, classified_intent, hop FROM hop2
+),
+deduped AS NOT MATERIALIZED (
+    SELECT DISTINCT ON (a.cited_doi)
+           a.cited_doi, a.classified_intent, a.hop
+    FROM ancestry a
+    ORDER BY a.cited_doi, a.hop ASC
 )
 SELECT
-    COUNT(DISTINCT a.cited_doi)                                    AS retracted_ancestors,
+    COUNT(*)                                                        AS retracted_ancestors,
     ROUND(SUM(
         CASE p.retraction_severity
             WHEN 'HIGH'   THEN 1.0
@@ -148,10 +160,15 @@ SELECT
             WHEN 'LOW'    THEN 0.3
             ELSE 0.5
         END
-        * (1.0 / a.hop)
-    )::NUMERIC, 4)                                                 AS cumulative_risk_score
-FROM ancestry a
-JOIN papers p ON a.cited_doi = p.doi
+        * (1.0 / d.hop)
+        * CASE d.classified_intent
+            WHEN 'Reliance' THEN 1.0
+            WHEN 'Mention'  THEN 0.5
+            ELSE 0.75
+          END
+    )::NUMERIC, 4)                                                  AS cumulative_risk_score
+FROM deduped d
+JOIN papers p ON d.cited_doi = p.doi
 WHERE p.is_retracted = TRUE;
 
 
