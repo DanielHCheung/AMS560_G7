@@ -54,3 +54,6 @@ __pycache__/
 
 # NLP generated train/validation/holdout splits
 nlp/data/
+
+# Raw dataset (download from the shared drive)
+data/large_sample_v1_1000/

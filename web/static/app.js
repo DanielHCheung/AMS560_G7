@@ -1,5 +1,5 @@
 const PRESETS = [
-  { doi: "10.1038/nrc1840", note: "Graph-only finds 1 ancestor; context-aware finds 0" },
+  { doi: "10.1016/j.virol.2008.07.035", note: "Graph-only finds 1 ancestor; context-aware finds 0" },
   { doi: "10.1002/jcp.24162", note: "11 retracted ancestors" },
   { doi: "10.1016/j.molcel.2009.08.017", note: "7 retracted ancestors" },
   { doi: "10.1038/oby.2006.71", note: "No retracted ancestors" },

@@ -78,23 +78,54 @@ The page reports the cumulative context-aware risk score defined in Section 4.4 
 
 ---
 
-### 5.6 Demonstration Cases
+### 5.6 Verification on a Rebuilt Database
 
-| Paper | Expected behavior |
-|---|---|
-| `10.1002/jcp.24162` | Many paths (11 retracted ancestors in Section 4) |
-| `10.1038/oby.2006.71` | Empty result: no retracted ancestors |
-| `10.1038/nrc1840` | Graph-only: 1 two-hop path to `10.1172/jci22758`. Context-aware: 0, with the path reported as removed because the first citation is Critique |
+The interface was tested against an independent rebuild of the Section 4 PostgreSQL database, made from the shared `large_sample_v1_1000` dataset with the DB component's own `schema.sql`, `import_data.py`, and `optimize.sql`. The rebuild reproduced every published count:
 
-The `10.1038/nrc1840` case is the clearest illustration of the project's research question: a graph-only system flags the Oncomirs review, while the context-aware view shows that the review criticizes the intermediate paper and does not rely on the retracted work. The evidence panel shows the citation sentence behind that Critique label.
+| Quantity | Section 4 | Rebuild |
+|---|---|---|
+| Papers / citation edges / context sentences | 1,057,824 / 2,153,961 / 1,700,304 | identical |
+| `retracted_ancestry` rows (non-`NaN` source) | 8,725 (8,636) | identical |
+| Mode 1 ancestors: `jcp.24162` / `molcel.2009.08.017` / `oby.2006.71` | 11 / 7 / 0 | identical |
 
-The interface was verified end to end on the sample source for `10.1038/nrc1840` (both modes and the evidence panel) and `10.1038/oby.2006.71`.
+The import took 3 minutes and the optimization script 35 seconds on a Windows laptop.
 
-> **To complete after connecting to the live database:** confirm Mode 1 ancestor counts for the three Section 4 test papers (11, 7, 0) and the `10.1038/nrc1840` Mode 1 → Mode 2 change through the interface, and record end-to-end request latency for each.
+Classifier labels were regenerated from the repository: the final TF-IDF logistic-regression model was retrained on the gold training split and reproduced Section 3's holdout results exactly (70.0% accuracy, 0.692 weighted F1). Its predictions over the ancestry contexts were loaded into `citation_edges.classified_intent` with `db/postgres/load_intents.py`, and the materialized view was refreshed.
+
+Doing so exposed a labeling discrepancy. The labels in the Section 4 database (3,376 Mention, 638 Reliance, 43 Critique) are reproduced almost exactly by the **earlier** Matt-trained development model (3,377 / 637 / 43), not by the final gold model (2,158 Mention, 1,833 Reliance, 13 Critique, 96 NULL). The two models disagree on 1,430 of 4,100 edges. Loading the earlier labels into the rebuild reproduced Section 4's `10.1038/nrc1840` result (1 → 0). With the final labels, that edge is classified Mention and the paper keeps its ancestor in both modes. All interface results below use the final labels.
+
+**Interface results with final labels:**
+
+| Paper | Graph-only | Context-aware | Context-aware risk score | Time for paper + both modes |
+|---|---|---|---|---|
+| `10.1002/jcp.24162` | 11 | 11 | 4.5875 | 180 ms (first request, includes connection setup) |
+| `10.1016/j.molcel.2009.08.017` | 7 | 7 | 2.25 | 45 ms |
+| `10.1038/oby.2006.71` | 0 | 0 | 0 | 36 ms |
+| `10.1016/j.virol.2008.07.035` | 1 | 0 (1 path removed) | 0 | 38 ms |
+
+Times are end to end through the API (three HTTP requests per paper) on the same laptop, well within the interactive target. Across the whole view, the final labels change the result for 28 papers, fully clear 19, and remove 33 of 8,636 ancestry rows.
 
 ---
 
-### 5.7 Limitations
+### 5.7 Demonstration Cases
+
+| Paper | What it shows |
+|---|---|
+| `10.1002/jcp.24162` | A dense ancestry: 11 retracted ancestors, ranked by severity |
+| `10.1038/oby.2006.71` | A traceable paper (1,254 recorded references) with no retracted ancestors |
+| `10.1016/j.virol.2008.07.035` | The mode comparison: graph-only shows one direct path to the retracted `10.1093/nar/gki529`; context-aware removes it because the citation is labeled Critique |
+
+For `10.1016/j.virol.2008.07.035`, the evidence panel shows the sentence behind the label: *"However, the studies on BCL11B-mediated transcriptional repression of the LTR were conducted by overexpressing BCL11B in microglial cells."* The citing paper states a limitation of the cited work, which is a defensible Critique.
+
+This case is not typical, however. Reading the evidence behind the other papers that context-aware mode clears shows that most Critique labels are wrong. The paper that loses the most ancestors, `10.1371/journal.pone.0121570` (2 → 0), is "cleared" on the strength of sentences such as *"Analysis of Tau expression was performed using free-floating, blind-coded sections [26,27]"*, which describe methods borrowed from the cited paper and are Reliance. Removing such paths is a false clearance. This agrees with Section 3's finding that Critique, with 9 of 600 gold examples, was barely learned. Two properties of the pipeline amplify the problem: the multi-context aggregation rule makes an edge Critique if any one of its sentences is predicted Critique, and a single Critique edge removes the whole path.
+
+The evidence panel is what makes these errors visible: a user can see that a path was removed and read why, instead of trusting the label.
+
+---
+
+### 5.8 Limitations
+
+- Context-aware filtering is only as reliable as Critique detection. With current labels, most removed paths are removed incorrectly (Section 5.7), so the interface should be read as a tool for inspecting citation chains with their evidence, not as an automatic exoneration.
 
 - The dataset was built outward from 1,000 retracted papers, so only about 40,000 of the 1,057,824 papers in `papers` have their own references recorded. For a paper outside that neighborhood, the interface states that its ancestry cannot be traced and hides the count and risk score, rather than reporting zero retracted ancestors.
 - Lookup is by DOI only. Title search over roughly one million papers would need a text index on `papers.title`, which belongs to the database component.
