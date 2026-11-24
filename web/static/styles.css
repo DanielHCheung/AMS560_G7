@@ -145,6 +145,7 @@ button { font: inherit; cursor: pointer; }
 #mode-help { margin: 0.5rem 0 1rem; }
 
 .summary { display: flex; flex-wrap: wrap; gap: 2rem; margin-bottom: 1rem; }
+.summary[hidden] { display: none; }
 .stat { display: grid; }
 .stat-value { font-size: 1.75rem; font-weight: 600; }
 .stat-label { color: var(--muted); font-size: 0.85rem; }

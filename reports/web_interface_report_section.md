@@ -96,6 +96,7 @@ The interface was verified end to end on the sample source for `10.1038/nrc1840`
 
 ### 5.7 Limitations
 
+- The dataset was built outward from 1,000 retracted papers, so only about 40,000 of the 1,057,824 papers in `papers` have their own references recorded. For a paper outside that neighborhood, the interface states that its ancestry cannot be traced and hides the count and risk score, rather than reporting zero retracted ancestors.
 - Lookup is by DOI only. Title search over roughly one million papers would need a text index on `papers.title`, which belongs to the database component.
 - The interface reflects whatever labels are currently loaded. When the NLP team replaces predictions and the materialized view is refreshed, results change without any interface change.
 - The risk score is shown for context-aware mode only, because that is how it is defined in Section 4.4.

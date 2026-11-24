@@ -6,12 +6,14 @@
       "doi": "10.1038/nrc1840",
       "title": "Oncomirs — microRNAs with a role in cancer",
       "journal": "Nature Reviews Cancer",
-      "is_retracted": null
+      "is_retracted": null,
+      "has_references": true
     },
     {
       "doi": "10.1038/oby.2006.71",
       "title": null,
-      "is_retracted": null
+      "is_retracted": null,
+      "has_references": true
     },
     {
       "doi": "10.1073/pnas.0509603102",

@@ -14,10 +14,11 @@ SEVERITY_WEIGHT = {"HIGH": 1.0, "MEDIUM": 0.6, "LOW": 0.3}
 INTENT_WEIGHT = {"Reliance": 1.0, "Mention": 0.5}
 
 PAPER_SQL = """
-SELECT doi, title, is_retracted, retraction_severity, retraction_reason,
-       retraction_date, journal
-FROM papers
-WHERE doi = %s
+SELECT p.doi, p.title, p.is_retracted, p.retraction_severity, p.retraction_reason,
+       p.retraction_date, p.journal,
+       EXISTS (SELECT 1 FROM citation_edges e WHERE e.source_doi = p.doi) AS has_references
+FROM papers p
+WHERE p.doi = %s
 """
 
 ANCESTRY_SQL = """
@@ -158,6 +159,7 @@ class PostgresSource:
             "reason": r["retraction_reason"],
             "retracted_on": r["retraction_date"],
             "journal": r["journal"],
+            "has_references": r["has_references"],
         }
 
     def ancestry(self, doi, mode):
@@ -213,6 +215,7 @@ class SampleSource:
             "reason": p.get("reason"),
             "retracted_on": p.get("retracted_on"),
             "journal": p.get("journal"),
+            "has_references": p.get("has_references"),
         }
 
     def ancestry(self, doi, mode):

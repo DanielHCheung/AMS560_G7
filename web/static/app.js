@@ -118,7 +118,9 @@ function pathHtml(path) {
 function renderAncestry(data) {
   $("mode-help").textContent = MODE_HELP[data.mode];
   const n = data.paths.length;
-  $("summary").innerHTML = `
+  const untraceable = state.paper?.has_references === false;
+  $("summary").hidden = untraceable;
+  $("summary").innerHTML = untraceable ? "" : `
     <div class="stat"><span class="stat-value">${n}</span><span class="stat-label">${n === 1 ? "Retracted ancestor" : "Retracted ancestors"}</span></div>
     <div class="stat"><span class="stat-value">${data.risk.score.toFixed(4)}</span>
       <span class="stat-label">Context-aware risk score (${data.risk.ancestors} ${data.risk.ancestors === 1 ? "ancestor" : "ancestors"})</span></div>
@@ -136,9 +138,13 @@ function renderAncestry(data) {
     removed.innerHTML = "";
   }
 
-  $("path-list").innerHTML = n
-    ? data.paths.map(pathHtml).join("")
-    : `<li class="empty">No retracted papers ${data.mode === "context" && data.removed.length ? "remain" : "were found"} within two citation hops.</li>`;
+  let empty;
+  if (untraceable) {
+    empty = "This paper's references are not in the dataset, so its citation ancestry cannot be traced. This is not the same as having no retracted ancestors.";
+  } else {
+    empty = `No retracted papers ${data.mode === "context" && data.removed.length ? "remain" : "were found"} within two citation hops.`;
+  }
+  $("path-list").innerHTML = n ? data.paths.map(pathHtml).join("") : `<li class="empty">${esc(empty)}</li>`;
 }
 
 async function showEvidence(source, cited) {
