@@ -12,9 +12,8 @@ Full report: `AMS560_Group7_Final_Report_Updated_Dec2026.pdf` (submitted separat
 
 - **Repository:** https://github.com/DanielHCheung/AMS560_G7 (currently private — instructor access must be granted separately; see note at bottom of this section).
 - **Branches:**
-  - `main` — base system: data pipeline, original 600-row gold annotation set, TF-IDF/DistilBERT baseline classifier, PostgreSQL + Neo4j implementations, FastAPI/browser interface. This is the reproducible core described in Sections 1–9 of the report.
-  - `feature/nlp-critique-v2` — **additive, not yet merged into `main`** — the critique-focused NLP expansion (400 new AI-assisted annotations), the deterministic ancestry tie-breaker migration, and the controlled original-vs-expanded PostgreSQL comparison described in report Sections 5.1, 6.3, and 8.5. `main` is a strict ancestor of this branch (no divergence, no merge conflicts as of report revision), but the report does not assume it has been merged — this is stated explicitly rather than silently folded in.
-- **Frozen commit for grading:** record `git rev-parse HEAD` on both `main` and `feature/nlp-critique-v2` at submission time and cite those two hashes as the frozen version. (This repository snapshot was exported/inspected without a single tagged release; see Appendix B of the report, "Known Repository Gaps.")
+  - `main` — the complete system as of merge commit `85df2ce`: data pipeline, original 600-row gold annotation set, TF-IDF/DistilBERT baseline classifier, PostgreSQL + Neo4j implementations, FastAPI/browser interface, **plus** the critique-focused NLP expansion (400 new AI-assisted annotations), the deterministic ancestry tie-breaker migration, and the controlled original-vs-expanded PostgreSQL comparison described in report Sections 5.1, 6.3, and 8.5. `feature/nlp-critique-v2` (the branch this work was developed on) was merged into `main` with zero conflicts — a fresh clone of `main` alone now has everything.
+- **Frozen commit for grading:** record `git rev-parse HEAD` on `main` at submission time and cite that hash as the frozen version. (This repository snapshot was exported/inspected without a single tagged release; see Appendix B of the report, "Known Repository Gaps.")
 - **What is NOT in version control:** the large frozen graph export (`k1_edges.csv`, `k2_edges.csv`, `contexts_sentences.csv`, ~2 GB uncompressed) that produced the reported PostgreSQL counts (1,057,824 papers / 2,153,961 edges / 1,700,304 context rows) is gitignored and must be supplied out-of-band to fully rebuild the database. Everything else needed to reproduce the classifier and interface is committed.
 
 ---
@@ -49,7 +48,7 @@ FastAPI backend → browser mode selection (Mode 1 / Mode 2) + evidence view
 | `web/api/main.py`, `web/api/sources.py` | FastAPI endpoints; swappable `sample` / `postgres` data source |
 | `web/static/` | Browser UI: DOI lookup, mode toggle, evidence panel, heuristic risk score |
 
-On `feature/nlp-critique-v2` only: `nlp/sample_critique_candidates.py`, `nlp/prepare_critique_v2_experiment.py`, `nlp/compare_critique_v2.py`, `nlp/train_binary_critique_v2.py`, and `db/postgres/migrations/deterministic_ancestry.sql` implement the critique-expansion experiment and the deterministic `ORDER BY hop ASC, via_doi ASC NULLS FIRST` tie-breaker used for the paired comparison in report Section 8.5.
+On `main` (merged from the critique-v2 feature branch): `nlp/sample_critique_candidates.py`, `nlp/prepare_critique_v2_experiment.py`, `nlp/compare_critique_v2.py`, `nlp/train_binary_critique_v2.py`, and `db/postgres/migrations/deterministic_ancestry.sql` implement the critique-expansion experiment and the deterministic `ORDER BY hop ASC, via_doi ASC NULLS FIRST` tie-breaker used for the paired comparison in report Section 8.5.
 
 The one Critique rule applied consistently throughout: `blocked = (classified_intent = Critique OR via_intent = Critique)`. Missing/NULL intent is treated as unclassified, not as a critique.
 
@@ -103,16 +102,15 @@ RETRACTGRAPH_SOURCE=postgres python -m uvicorn web.api.main:app --host 127.0.0.1
 ```
 Verify row counts against the manifest for whichever export you load — different export dates will not reproduce the exact 1,057,824/2,153,961/1,700,304 counts cited in the report.
 
-**D. Critique-v2 NLP expansion and paired database comparison (branch `feature/nlp-critique-v2` only):**
+**D. Critique-v2 NLP expansion and paired database comparison (now on `main`):**
 ```bash
-git checkout feature/nlp-critique-v2
 python nlp/prepare_critique_v2_experiment.py
 python nlp/train_baseline.py --train nlp/data/critique_v2/experiment/expanded_train.csv \
   --validation nlp/data/critique_v2/experiment/expanded_validation.csv \
   --output nlp/artifacts/tfidf_logreg_critique_v2.joblib
 python nlp/compare_critique_v2.py --split test       # one-time, already-opened 100-row test — do not re-tune on it
 ```
-For the full deterministic-ancestry, original-vs-expanded database comparison (requires a second, cloned PostgreSQL database `retractgraph_v2` plus the migration script `db/postgres/migrations/deterministic_ancestry.sql`), follow `REPRODUCE.md` Section "Reproduce the original-versus-expanded Critique database comparison" step by step — it is long and destructive-operation-sensitive (drops/rebuilds materialized views), so it is not condensed here. `CRITIQUE_V2_RESULTS.md` on the same branch documents the expected numeric output (8,725 matched pairs, 27 vs. 39 blocked entries, 14 newly blocked / 2 restored).
+For the full deterministic-ancestry, original-vs-expanded database comparison (requires a second, cloned PostgreSQL database `retractgraph_v2` plus the migration script `db/postgres/migrations/deterministic_ancestry.sql`), follow `REPRODUCE.md` Section "Reproduce the original-versus-expanded Critique database comparison" step by step — it is long and destructive-operation-sensitive (drops/rebuilds materialized views), so it is not condensed here. `CRITIQUE_V2_RESULTS.md` documents the expected numeric output (8,725 matched pairs, 27 vs. 39 blocked entries, 14 newly blocked / 2 restored).
 
 **Neo4j (optional comparison engine):** `db/neo4j/schema.cypher` → `db/neo4j/import_data.py` → `db/neo4j/optimize.cypher` → `db/neo4j/benchmark.py`. Uses a separate, non-identical corpus snapshot from the PostgreSQL build; do not treat cross-engine latency numbers as apples-to-apples (see report Section 9.3).
 
