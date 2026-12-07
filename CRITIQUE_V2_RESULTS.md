@@ -132,3 +132,55 @@ python .\nlp\train_binary_critique_v2.py
 - `nlp/train_binary_critique_v2.py` — dedicated Critique-vs-non-Critique development experiment.
 
 **Summary for presentation:** Adding 240 new training annotations (including 21 Critiques) increased the four-class model's test macro-F1 from **0.273 to 0.433** and Critique F1 from **0.00 to 0.40** on 100 held-out, AI-assisted annotated examples, but accuracy was nearly unchanged (**50% vs 51%**) and Critique recall remained just **25%**. A binary detector showed a small development-only precision gain but did not improve recall.
+
+
+<!-- BEGIN DETERMINISTIC_ANCESTRY_COMPARISON_2026 -->
+## Deterministic PostgreSQL ancestry comparison (expanded Critique model)
+
+**Status:** integrated and measured on separate PostgreSQL databases; manual inspection of selected citation contexts is preliminary. **Do not interpret additional exclusions as a verified gain in retrieval precision.**
+
+### Setup and controlled comparison
+
+The original four-class TF-IDF/logistic-regression model was retained in PostgreSQL database `retractgraph`; the expanded four-class model was loaded into `retractgraph_v2`. Both databases use the same underlying citation graph (1,057,824 papers; 2,153,961 citation edges; 1,700,304 context rows), and all 4,100 predictions in each edge-label CSV matched existing database edges.
+
+The `retracted_ancestry` materialized view was rebuilt in **both** databases using a deterministic shortest-path tie-breaker: `ROW_NUMBER() OVER (PARTITION BY source_doi, retracted_doi ORDER BY hop ASC, via_doi ASC NULLS FIRST)`. This retains one shortest path per `(source_doi, retracted_doi)` pair. When there are multiple equal-length two-hop paths, it consistently selects the lexicographically first `via_doi`. The three original indexes were recreated, including the unique index required by concurrent refresh. This change fixes nondeterministic path selection but does **not** preserve all equal-length alternatives.
+
+The post-migration exports (`original_paths.csv`, `expanded_paths.csv`) were joined by `(source_doi, retracted_doi)` and independently checked for uniqueness and key coverage. Both files contained 8,725 unique matching entries; **zero** intermediate-DOI differences and **zero** hop differences remained.
+
+| Measure | Original model | Expanded model |
+|---|---:|---:|
+| Predicted edges supplied to loader | 4,100 | 4,100 |
+| Edge labels: Reliance | 1,833 | 1,708 |
+| Edge labels: Mention | 2,158 | 2,254 |
+| Edge labels: Critique | 13 | 23 |
+| Unlabeled within the 4,100 supplied edges | 96 | 115 |
+| Unique ancestry entries (materialized view) | 8,725 | 8,725 |
+| Entries removed by Mode 2 | 27 | 39 |
+| Source papers with at least one removed entry | 25 | 35 |
+| Source papers with all recorded entries removed | 9 | 14 |
+
+Paired removal outcomes after deterministic path selection:
+
+| Original removal state | Expanded retained | Expanded removed |
+|---|---:|---:|
+| Retained | 8,684 | **14 newly removed** |
+| Removed | **2 restored** | 25 |
+
+Thus, the expanded model blocks **12 additional entries net** (39 versus 27; **44.4%** more blocked entries), but this is a change in filtering behavior, **not** a measured increase in correctness, precision, or recall. Six source papers became fully cleared and one formerly fully cleared source paper ceased to be fully cleared. These are *per recorded ancestry entries*, not a guarantee that every alternative two-hop path is free of Critique.
+
+### Citation evidence review (case studies, not a representative evaluation)
+
+1. **`10.1016/j.cell.2008.03.029` â†’ `10.1016/j.cell.2007.07.007` â†’ retracted `10.1105/tpc.020719`** (two hops): The available source-to-intermediate citation sentence begins, â€œThis is in contrast to a recent report â€¦â€ and contrasts the appearance of CHG methylation with an earlier study. The expanded model changes this leg from **Reliance** to **Critique**, while the second leg remains Reliance. This is **plausible Critique/contradiction** in the project's labeling scheme, although disagreement alone does not establish research misconduct or that the earlier paper was invalid. The paper's one recorded ancestry entry becomes blocked.
+
+2. **`10.1105/tpc.112.106542` â†’ retracted `10.1104/pp.109.136812`** (direct): The available context says that localization constructs â€œwere constructed according to our previous study (Cai et al., 2009).â€ This is **methodological reuse/reference**, not an evident criticism. The expanded model changes the direct edge from **Reliance** to **Critique**, likely a **false-positive Critique classification** based on this evidence. Because the same source-to-intermediate edge is also used in the two-hop path ending at retracted `10.1104/pp.108.116194`, this changed label blocks *two* ancestry entries; those are not two independent pieces of linguistic evidence. The available intermediate-to-retracted sentence for the two-hop path references earlier work on plastid-encoded RNA polymerase-dependent transcript accumulation and does not obviously supply criticism.
+
+These citation sentences were inspected in the project's `annotation/ancestry_edges.csv` snapshot. The evaluation was **qualitative** and limited to these selected examples. It does not measure the precision of the 14 new exclusions as a group. A proper estimate requires a defined random or stratified sample with independent human review and an explicit policy for when removing an ancestry path is appropriate.
+
+### Caveats and next validation steps
+
+- Path-level results refer to the single shortest representative ancestry path retained by the current materialized view. An alternative equal-hop path may have different citation intent. The deterministic fix controls repeatability, not the underlying all-path semantics.
+- `Critique` is a citation-intent interpretation; it does not establish that a retracted article was properly acknowledged or that all methodological reliance was absent. In particular, filtering a route can create a false clearance.
+- The expanded model's earlier targeted NLP test improved macro-F1 and detected some Critique examples, but that targeted, AI-assisted annotation set is **not an independent estimate of live graph-filter precision**. Avoid blending offline classifier metrics with these database filtering counts.
+- Retest Mode 1 and Mode 2 latency after rebuilding the materialized view. The query predicates and index definitions are preserved, but performance equivalence must be measured rather than assumed.
+- Preserve the paired CSV exports and run `nlp/compare_ancestry_exports.py` (included with this addendum) to reproduce entry-level counts. The PostgreSQL source and indexes are in `db/postgres/optimize.sql` and `db/postgres/migrations/deterministic_ancestry.sql`.
+<!-- END DETERMINISTIC_ANCESTRY_COMPARISON_2026 -->

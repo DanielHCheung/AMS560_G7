@@ -346,3 +346,76 @@ The optional `db/neo4j/optimize.cypher`, `db/neo4j/benchmark.py`, and `db/compar
 Maintainers should: (1) publish the **version-matched** full graph archive with provenance, checksum, and access instructions; (2) remove hard-coded PostgreSQL/Neo4j credentials and port assumptions; (3) publish a pinned dependency lock/environment and container configuration; (4) add automated smoke tests for the model → edge CSV → DB → API path; (5) use a single frozen Git tag/release that includes this guide; and (6) have a second teammate perform a complete clean checkout using no unpublished local files. Store generated models/dumps as named reproducible release artifacts if exact inference results are required; avoid committing multi-GB inputs or passwords directly to Git.
 
 **Scientific interpretation:** RetractGraph identifies two-hop retracted ancestry and shows stored citation evidence. A `Critique` prediction, a filtered path, or a low heuristic risk score **does not prove that a downstream paper is safe or scientifically valid**. The current experiments establish component behavior and some classifier improvements, **not a validated increase in ancestry-retrieval precision**.
+
+
+<!-- BEGIN DETERMINISTIC_ANCESTRY_REPRODUCTION_2026 -->
+## Reproduce the original-versus-expanded Critique database comparison
+
+**Preconditions:** PostgreSQL 16 container `ams560-pg` has baseline database `retractgraph`; the original prediction labels are loaded there; the `retractgraph_v2` database has been separately created/restored from the same snapshot. This procedure **does not** create a graph dataset or train the models; follow the earlier ingestion/training steps in this guide first. Keep database dumps outside version control. Run PowerShell commands from the repository root with the project virtual environment activated.
+
+### 1. Generate and load expanded edge predictions
+
+The expanded model artifact is `nlp/artifacts/tfidf_logreg_critique_v2.joblib`. The ancestry edge-context input is `annotation/ancestry_edges.csv`. Generate predictions:
+
+```powershell
+python .\nlp\predict_baseline.py `
+  --input ".\annotation\ancestry_edges.csv" `
+  --model ".\nlp\artifacts\tfidf_logreg_critique_v2.joblib" `
+  --row-output ".\nlp\artifacts\v2_context_predictions.csv" `
+  --edge-output ".\nlp\artifacts\v2_edge_predictions.csv"
+```
+
+Set the PostgreSQL connection for **the experimental database only** (supply `PGPASSWORD` locally, never in Git or a pasted transcript):
+
+```powershell
+$env:PGHOST = "127.0.0.1"
+$env:PGPORT = "55432"
+$env:PGUSER = "meet"
+$env:PGDATABASE = "retractgraph_v2"
+$env:PGPASSWORD = Read-Host "PostgreSQL password"
+python .\db\postgres\load_intents.py ".\nlp\artifacts\v2_edge_predictions.csv"
+```
+
+The loader replaces `citation_edges.classified_intent` labels **in the selected database** and refreshes `retracted_ancestry` concurrently. Verify `PGDATABASE` before running it; do not point this step at the baseline database. In the measured run, 4,100 predicted edge rows matched 4,100 database edges. Use the gold-reference model and corresponding gold edge predictions only if regenerating the baseline from scratch.
+
+### 2. Apply deterministic tie-breaking to BOTH databases
+
+The exact migration file `db/postgres/migrations/deterministic_ancestry.sql` drops/recreates `retracted_ancestry`, its source and intent indexes, and its `(source_doi, retracted_doi)` unique index, inside a transaction. It does not update `citation_edges`. This is a **materialized-view schema migration**, not merely a `REFRESH`: `REFRESH` by itself does not alter the `ROW_NUMBER()` definition. Stop or temporarily avoid API traffic while rebuilding each view.
+
+```powershell
+docker cp .\db\postgres\migrations\deterministic_ancestry.sql ams560-pg:/tmp/deterministic_ancestry.sql
+foreach ($db in @("retractgraph", "retractgraph_v2")) {
+    docker exec ams560-pg psql -v ON_ERROR_STOP=1 -U meet -d $db -f /tmp/deterministic_ancestry.sql
+    if ($LASTEXITCODE -ne 0) { throw "Migration failed for $db" }
+}
+```
+
+The tie-breaker is `ORDER BY hop ASC, via_doi ASC NULLS FIRST`. Verify three indexes exist in each database: `idx_ancestry_source`, `idx_ancestry_source_intent`, and `idx_ancestry_unique`. The observed post-migration materialized-view row count was 8,725 for each database.
+
+### 3. Export the two comparable materialized views
+
+```powershell
+New-Item -ItemType Directory -Force .\nlp\artifacts\path_comparison | Out-Null
+foreach ($pair in @(@("retractgraph", "original_paths.csv"), @("retractgraph_v2", "expanded_paths.csv"))) {
+    $db = $pair[0]
+    $dest = Join-Path ".\nlp\artifacts\path_comparison" $pair[1]
+    docker exec ams560-pg psql -U meet -d $db -c "\copy (SELECT source_doi, retracted_doi, hop, via_doi, classified_intent, via_intent FROM retracted_ancestry WHERE source_doi IS NOT NULL) TO STDOUT WITH CSV HEADER" |
+        Set-Content -Encoding utf8 $dest
+    if ($LASTEXITCODE -ne 0) { throw "Export failed for $db" }
+}
+```
+
+### 4. Reproduce the paired comparison
+
+```powershell
+python .\nlp\compare_ancestry_exports.py `
+  .\nlp\artifacts\path_comparison\original_paths.csv `
+  .\nlp\artifacts\path_comparison\expanded_paths.csv
+```
+
+For the measured exports the expected output is 8,725 matching unique pairs; zero `hop`/`via_doi` differences; 27 baseline blocked entries and 39 expanded blocked entries; **14 newly removed and 2 restored**; 25 versus 35 affected source papers; and 9 versus 14 fully cleared source papers. These are comparisons of **representative** ancestry entries and must not be presented as an empirical estimate of classification correctness.
+
+### 5. Qualitatively inspect changed edges
+
+Inspect the path edge DOIs in the source citation-context CSV `annotation/ancestry_edges.csv`, not only the aggregated edge labels. Examples include `10.1016/j.cell.2008.03.029` â†’ `10.1016/j.cell.2007.07.007` (explicit contrasting claim, plausible Critique), and `10.1105/tpc.112.106542` â†’ `10.1104/pp.109.136812` (cites a previous method, likely false-positive Critique). Record human adjudication and note that multiple removed ancestry entries can share one changed classified edge. Re-run UI and timing benchmarks after migration before claiming unchanged latency.
+<!-- END DETERMINISTIC_ANCESTRY_REPRODUCTION_2026 -->
