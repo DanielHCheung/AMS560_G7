@@ -211,9 +211,9 @@ deduped AS (
     -- Keep shortest hop per (source, retracted) pair - hop-1 wins over hop-2
     SELECT *,
            ROW_NUMBER() OVER (
-               PARTITION BY source_doi, retracted_doi
-               ORDER BY hop ASC
-           ) AS rn
+        PARTITION BY source_doi, retracted_doi
+        ORDER BY hop ASC, via_doi ASC NULLS FIRST
+        ) AS rn
     FROM all_ancestry
 )
 SELECT
