@@ -76,6 +76,8 @@ Selecting an arrow opens the evidence panel, which shows the edge's label and up
 
 The page reports the cumulative context-aware risk score defined in Section 4.4 and the number of ancestors that contribute to it. Each kept path shows its own contribution (severity weight × 1/hop × intent weight), so the total can be traced back to individual paths. The score is computed per row in SQL with the same weights as the reference query.
 
+The score is always the context-aware total, even when the path list is in graph-only mode. Switching modes changes which paths are shown; it does not recompute a separate graph-only risk score. Critique paths therefore appear in the graph-only list but do not enter the score.
+
 ---
 
 ### 5.6 Verification on a Rebuilt Database
@@ -130,4 +132,4 @@ The evidence panel is what makes these errors visible: a user can see that a pat
 - The dataset was built outward from 1,000 retracted papers, so only about 40,000 of the 1,057,824 papers in `papers` have their own references recorded. For a paper outside that neighborhood, the interface states that its ancestry cannot be traced and hides the count and risk score, rather than reporting zero retracted ancestors.
 - Lookup is by DOI only. Title search over roughly one million papers would need a text index on `papers.title`, which belongs to the database component.
 - The interface reflects whatever labels are currently loaded. When the NLP team replaces predictions and the materialized view is refreshed, results change without any interface change.
-- The risk score is shown for context-aware mode only, because that is how it is defined in Section 4.4.
+- The risk score is always the context-aware total (Section 4.4). The mode toggle changes the path list only, so the score may stay the same when switching modes.

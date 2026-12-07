@@ -11,9 +11,10 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Query
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 
+from .export_pdf import build_lookup_pdf, pdf_filename
 from .sources import load_source
 
 STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
@@ -70,6 +71,26 @@ def ancestry(doi: str = Query(...), mode: Literal["graph", "context"] = "context
 @app.get("/api/contexts")
 def contexts(source_doi: str = Query(..., alias="source"), cited_doi: str = Query(..., alias="cited")):
     return get_source().contexts(normalize_doi(source_doi), normalize_doi(cited_doi))
+
+
+@app.get("/api/export.pdf")
+def export_pdf(doi: str = Query(...), mode: Literal["graph", "context"] = "context"):
+    doi = normalize_doi(doi)
+    src = get_source()
+    paper = src.paper(doi)
+    if paper is None:
+        where = "the sample data" if src.name == "sample" else "the citation graph"
+        raise HTTPException(404, f"{doi} is not in {where}")
+    ancestry = src.ancestry(doi, mode)
+    try:
+        pdf = build_lookup_pdf(paper, ancestry)
+    except Exception as exc:
+        raise HTTPException(500, f"PDF export failed: {exc}") from exc
+    return Response(
+        content=pdf,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="{pdf_filename(doi, mode)}"'},
+    )
 
 
 @app.get("/", include_in_schema=False)

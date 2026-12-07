@@ -45,8 +45,9 @@ FastAPI backend → browser mode selection (Mode 1 / Mode 2) + evidence view
 | `nlp/predict_baseline.py` | Batch context-level inference + Critique-wins edge aggregation |
 | `db/postgres/` | Schema, CSV import, 5-phase optimization, benchmark, intent loader, `retracted_ancestry` materialized view |
 | `db/neo4j/` | Schema, import, 4-phase optimization, benchmark (comparison engine) |
-| `web/api/main.py`, `web/api/sources.py` | FastAPI endpoints; swappable `sample` / `postgres` data source |
-| `web/static/` | Browser UI: DOI lookup, mode toggle, evidence panel, heuristic risk score |
+| `web/api/main.py`, `web/api/sources.py`, `web/api/export_pdf.py` | FastAPI endpoints; swappable `sample` / `postgres` data source; formal PDF export |
+| `web/static/` | Browser UI: DOI lookup, demo-paper toggle, Mode 1 / Mode 2, path + evidence panels, context-aware risk score, PDF download |
+| `web/README.md` | How to run the interface (sample and PostgreSQL) |
 
 On `main` (merged from the critique-v2 feature branch): `nlp/sample_critique_candidates.py`, `nlp/prepare_critique_v2_experiment.py`, `nlp/compare_critique_v2.py`, `nlp/train_binary_critique_v2.py`, and `db/postgres/migrations/deterministic_ancestry.sql` implement the critique-expansion experiment and the deterministic `ORDER BY hop ASC, via_doi ASC NULLS FIRST` tie-breaker used for the paired comparison in report Section 8.5.
 
@@ -59,7 +60,7 @@ The one Critique rule applied consistently throughout: `blocked = (classified_in
 - **Python:** 3.11+ (development also exercised 3.14; no single pinned version across all contributors — see Limitations).
 - **Dependencies** are split by component:
   - `nlp/requirements.txt` — pandas, NumPy, scikit-learn, joblib, PyTorch, Transformers
-  - `web/requirements.txt` — FastAPI, Uvicorn, psycopg2-binary
+  - `web/requirements.txt` — FastAPI, Uvicorn, psycopg2-binary, fpdf2
   - Database scripts additionally require `psycopg2-binary` (PostgreSQL) and `neo4j` (Neo4j driver)
 - **Databases:** PostgreSQL 16 (primary) and Neo4j 5.x / 2026-era (comparison engine), both run via Docker in the team's reproduction tests.
 - **No single pinned environment manifest** (exact OS/CPU/RAM/package-version combination) was recorded across every benchmark run; this report does not fabricate one. Capture `pip freeze` and `git rev-parse HEAD` at reproduction time and attach them as evidence.
@@ -76,8 +77,10 @@ pip install psycopg2-binary neo4j   # database components only
 
 **A. UI smoke test, no database (fastest path, always available):**
 ```bash
-RETRACTGRAPH_SOURCE=sample python -m uvicorn web.api.main:app --host 127.0.0.1 --port 8000
+# defaults to sample data if RETRACTGRAPH_SOURCE is unset
+python -m uvicorn web.api.main:app --host 127.0.0.1 --port 8000
 # then open http://127.0.0.1:8000 — confirms interface and mode logic, not database behavior
+# See web/README.md for PostgreSQL mode, demo DOIs, and PDF export
 ```
 
 **B. Classifier retraining (original 600-row gold set, committed in-repo):**
@@ -122,10 +125,10 @@ For the full deterministic-ancestry, original-vs-expanded database comparison (r
 |---|---|---|
 | Annotation / classifier (gold set, TF-IDF/DistilBERT, critique-v2 expansion) | Matthew Tranquada / Mahin Roddur (NLP-annotation team) | `annotation/gold_set_600_adjudication_summary.md`, `reports/annotation_and_classifier_development_report.md`, holdout + targeted-test metrics in report §8.2 |
 | Database (PostgreSQL + Neo4j schema, optimization, benchmarking, deterministic ancestry migration) | Meet Brahmbhatt | `db/README.md`, `db/SESSION_NOTES.md`, `db/postgres/benchmark_log.csv`, `reports/db_report_section.md` |
-| Web interface (FastAPI backend, browser UI, mode toggle, evidence panel) | Zijun Wei | `reports/web_interface_report_section.md`, sample-mode smoke test above |
+| Web interface (FastAPI backend, browser UI, mode toggle, evidence panel, PDF export) | Zijun Wei | `web/README.md`, `reports/web_interface_report_section.md`, sample-mode smoke test above |
 | Data pipeline (Semantic Scholar acquisition, DOI normalization, CSV export) | Daniel Cheung (shared with team) | `data/pipeline.py`, `data/scan_pipeline.py`; frozen export itself is external (see §1) |
 | Presentation / report assembly | AMS 560 Group 7 (shared) | `reports/`, final report PDF |
 
-Each component's committed README (`db/README.md`, `nlp/README.md`, `annotation/README.md`) and, for the critique-v2 branch, `REPRODUCE.md` and `CRITIQUE_V2_RESULTS.md`, are the authoritative detailed instructions — this file is the single entry point the course asks for, not a replacement for them.
+Each component's committed README (`db/README.md`, `nlp/README.md`, `annotation/README.md`, `web/README.md`) and, for the critique-v2 branch, `REPRODUCE.md` and `CRITIQUE_V2_RESULTS.md`, are the authoritative detailed instructions — this file is the single entry point the course asks for, not a replacement for them.
 
 **What has NOT been independently verified:** the expanded critique classifier's system-level effect on retrieval precision (database filtering changes were observed and are reproducible; whether those changes are *correct* was only spot-checked on 2 of 14 newly-blocked paths, see report §8.5); post-migration PostgreSQL latency after the deterministic-ancestry schema change (not re-benchmarked); Neo4j parity with the final PostgreSQL snapshot (different corpus). These gaps are stated here deliberately, matching the report's Limitations section, rather than omitted.

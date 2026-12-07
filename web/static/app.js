@@ -1,5 +1,6 @@
 const PRESETS = [
-  { doi: "10.1016/j.virol.2008.07.035", note: "Graph-only finds 1 ancestor; context-aware finds 0" },
+  { doi: "10.1016/j.virol.2008.07.035", note: "Live DB: graph-only finds 1; context-aware finds 0" },
+  { doi: "10.1038/nrc1840", note: "Sample mode: graph-only finds 1; context-aware finds 0" },
   { doi: "10.1002/jcp.24162", note: "11 retracted ancestors" },
   { doi: "10.1016/j.molcel.2009.08.017", note: "7 retracted ancestors" },
   { doi: "10.1038/oby.2006.71", note: "No retracted ancestors" },
@@ -123,26 +124,36 @@ function renderAncestry(data) {
   $("summary").innerHTML = untraceable ? "" : `
     <div class="stat"><span class="stat-value">${n}</span><span class="stat-label">${n === 1 ? "Retracted ancestor" : "Retracted ancestors"}</span></div>
     <div class="stat"><span class="stat-value">${data.risk.score.toFixed(4)}</span>
-      <span class="stat-label">Context-aware risk score (${data.risk.ancestors} ${data.risk.ancestors === 1 ? "ancestor" : "ancestors"})</span></div>
+      <span class="stat-label">Context-aware risk score (${data.risk.ancestors} ${data.risk.ancestors === 1 ? "ancestor" : "ancestors"}; unchanged by mode toggle)</span></div>
   `;
 
   const removed = $("removed");
+  const removedPaths = $("removed-paths");
   if (data.removed.length) {
     removed.hidden = false;
     removed.innerHTML = `
       <p><strong>${data.removed.length} ${data.removed.length === 1 ? "path was" : "paths were"} removed</strong>
-      because a citation along the path is labeled Critique. Switch to graph-only to see ${data.removed.length === 1 ? "it" : "them"}.</p>
-      <details><summary>Show removed paths</summary><ol class="path-list">${data.removed.map(pathHtml).join("")}</ol></details>`;
+      because a citation along the path is labeled Critique. Switch to graph-only to see ${data.removed.length === 1 ? "it" : "them"}.</p>`;
+    removedPaths.hidden = false;
+    removedPaths.innerHTML = `
+      <details>
+        <summary>Show removed paths</summary>
+        <ol class="path-list">${data.removed.map(pathHtml).join("")}</ol>
+      </details>`;
   } else {
     removed.hidden = true;
     removed.innerHTML = "";
+    removedPaths.hidden = true;
+    removedPaths.innerHTML = "";
   }
 
   let empty;
   if (untraceable) {
     empty = "This paper's references are not in the dataset, so its citation ancestry cannot be traced. This is not the same as having no retracted ancestors.";
+  } else if (data.mode === "context" && data.removed.length) {
+    empty = "No retracted papers remain within two citation hops after Critique filtering.";
   } else {
-    empty = `No retracted papers ${data.mode === "context" && data.removed.length ? "remain" : "were found"} within two citation hops.`;
+    empty = "No retracted papers were found within two citation hops.";
   }
   $("path-list").innerHTML = n ? data.paths.map(pathHtml).join("") : `<li class="empty">${esc(empty)}</li>`;
 }
@@ -176,6 +187,49 @@ async function loadAncestry() {
   const data = await api("/api/ancestry", { doi: state.doi, mode: state.mode });
   renderAncestry(data);
   syncUrl();
+}
+
+async function downloadPdf() {
+  if (!state.doi || $("results").hidden) return;
+
+  const btn = $("export-pdf");
+  const status = $("export-status");
+  const label = btn.querySelector(".export-label");
+  btn.disabled = true;
+  btn.setAttribute("aria-busy", "true");
+  btn.classList.add("is-loading");
+  if (label) label.textContent = "Preparing PDF…";
+  status.hidden = false;
+  status.textContent = "Preparing formal report…";
+
+  try {
+    const params = new URLSearchParams({ doi: state.doi, mode: state.mode });
+    const res = await fetch(`/api/export.pdf?${params}`);
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      const detail = Array.isArray(body.detail) ? body.detail.map((d) => d.msg).join("; ") : body.detail;
+      throw new Error(detail || `Export failed (${res.status})`);
+    }
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const safe = state.doi.replaceAll("/", "_");
+    a.href = url;
+    a.download = `retractgraph_${safe}_${state.mode}.pdf`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    status.textContent = "Download started.";
+  } catch (err) {
+    status.textContent = err.message || "PDF export failed";
+    throw err;
+  } finally {
+    btn.disabled = false;
+    btn.removeAttribute("aria-busy");
+    btn.classList.remove("is-loading");
+    if (label) label.textContent = "Download PDF";
+  }
 }
 
 async function trace(doi) {
@@ -212,6 +266,17 @@ async function init() {
   $("lookup-form").addEventListener("submit", (e) => {
     e.preventDefault();
     trace($("doi-input").value);
+  });
+  $("export-pdf").addEventListener("click", () => {
+    downloadPdf().catch((err) => showError(err.message));
+  });
+  $("toggle-presets").addEventListener("click", () => {
+    const list = $("preset-list");
+    const toggle = $("toggle-presets");
+    const hide = !list.hidden;
+    list.hidden = hide;
+    toggle.setAttribute("aria-expanded", String(!hide));
+    toggle.textContent = hide ? "Show" : "Hide";
   });
   $("preset-list").addEventListener("click", (e) => {
     const btn = e.target.closest(".preset");

@@ -45,6 +45,7 @@ main {
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 1.25rem;
+  overflow: visible;
 }
 h2 { margin: 0 0 0.75rem; font-size: 1.15rem; font-weight: 600; }
 
@@ -81,7 +82,22 @@ button { font: inherit; cursor: pointer; }
 }
 
 .presets { margin-top: 1rem; }
+.presets-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
 .presets-label { font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+button.text-button {
+  padding: 0.15rem 0.4rem;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+button.text-button:hover { text-decoration: underline; }
 .presets ul {
   list-style: none;
   margin: 0.4rem 0 0;
@@ -90,6 +106,7 @@ button { font: inherit; cursor: pointer; }
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   gap: 0.5rem;
 }
+.presets ul[hidden] { display: none; }
 .preset {
   width: 100%;
   text-align: left;
@@ -132,8 +149,15 @@ button { font: inherit; cursor: pointer; }
   flex-wrap: wrap;
   gap: 0.5rem;
   align-items: center;
+  min-inline-size: 0;
 }
-.mode-toggle legend { font-weight: 500; float: left; margin-right: 0.5rem; }
+.mode-toggle legend {
+  font-weight: 500;
+  padding: 0;
+  margin: 0 0.5rem 0 0;
+  float: none;
+  width: auto;
+}
 .mode-toggle label {
   padding: 0.35rem 0.8rem;
   border: 1px solid var(--border);
@@ -143,6 +167,45 @@ button { font: inherit; cursor: pointer; }
 .mode-toggle label:has(input:checked) { border-color: var(--accent); background: #eef3fd; }
 .mode-toggle input { margin: 0 0.3rem 0 0; }
 #mode-help { margin: 0.5rem 0 1rem; }
+
+.results-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+button.secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+}
+button.secondary:hover { border-color: var(--accent); }
+button.secondary:disabled { opacity: 0.85; cursor: wait; }
+#export-pdf .export-spinner {
+  display: none;
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+}
+#export-pdf.is-loading .export-spinner {
+  display: inline-block;
+  animation: export-spin 0.7s linear infinite;
+}
+@keyframes export-spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #export-pdf.is-loading .export-spinner { animation: none; border-top-color: var(--border); }
+}
+#export-status { margin: 0; }
 
 .summary { display: flex; flex-wrap: wrap; gap: 2rem; margin-bottom: 1rem; }
 .summary[hidden] { display: none; }
@@ -158,21 +221,47 @@ button { font: inherit; cursor: pointer; }
   border-radius: 4px;
 }
 .removed p { margin: 0; }
-.removed summary { margin-top: 0.5rem; cursor: pointer; color: var(--accent); }
+.removed[hidden], .removed-paths[hidden] { display: none; }
+
+.removed-paths {
+  margin-top: 0.75rem;
+  position: relative;
+  z-index: 1;
+}
+.removed-paths details {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  padding: 0.75rem 1rem;
+}
+.removed-paths summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 500;
+}
+.removed-paths details[open] summary { margin-bottom: 0.75rem; }
+.removed-paths .path-list { margin-top: 0.25rem; }
 
 .path-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
 .path {
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 0.75rem;
+  background: var(--panel);
+  overflow: visible;
 }
 .path-blocked { background: #fafbfc; }
-.path-blocked .node { opacity: 0.75; }
+.path-blocked .node { opacity: 0.9; }
 .path-meta { margin: 0 0 0.5rem; }
-.reason { margin: 0.5rem 0 0; }
-.empty { color: var(--muted); padding: 1rem 0; }
+.reason { margin: 0.5rem 0 0; overflow-wrap: anywhere; }
+.empty { color: var(--muted); padding: 0.75rem 0; }
 
-.chain { display: flex; align-items: stretch; gap: 0; flex-wrap: wrap; }
+.chain {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  flex-wrap: wrap;
+}
 .node {
   flex: 1 1 180px;
   min-width: 0;
@@ -191,12 +280,14 @@ button { font: inherit; cursor: pointer; }
 
 .edge {
   flex: 0 0 auto;
+  align-self: center;
   display: grid;
   justify-items: center;
   align-content: center;
   gap: 0.2rem;
   padding: 0 0.4rem;
   min-width: 100px;
+  max-width: 140px;
   background: none;
   border: 0;
 }
@@ -205,6 +296,7 @@ button { font: inherit; cursor: pointer; }
   height: 2px;
   background: currentColor;
   position: relative;
+  flex: none;
 }
 .edge-line::after {
   content: "";

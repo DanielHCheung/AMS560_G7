@@ -25,8 +25,13 @@
         </div>
       </form>
       <div class="presets">
-        <span class="presets-label">Demo papers</span>
-        <ul id="preset-list"></ul>
+        <div class="presets-header">
+          <span class="presets-label" id="presets-label">Demo papers</span>
+          <button type="button" id="toggle-presets" class="text-button" aria-expanded="true" aria-controls="preset-list">
+            Hide
+          </button>
+        </div>
+        <ul id="preset-list" aria-labelledby="presets-label"></ul>
       </div>
       <p id="lookup-error" class="error" role="alert" hidden></p>
     </section>
@@ -42,9 +47,17 @@
         </fieldset>
         <p id="mode-help" class="muted"></p>
 
+        <div class="results-actions">
+          <button type="button" id="export-pdf" class="secondary">
+            <span class="export-spinner" aria-hidden="true"></span>
+            <span class="export-label">Download PDF</span>
+          </button>
+          <p id="export-status" class="muted" hidden></p>
+        </div>
         <div id="summary" class="summary"></div>
         <div id="removed" class="removed" hidden></div>
         <ol id="path-list" class="path-list"></ol>
+        <div id="removed-paths" class="removed-paths" hidden></div>
       </div>
 
       <aside id="evidence" class="panel evidence" aria-labelledby="evidence-heading" hidden>
