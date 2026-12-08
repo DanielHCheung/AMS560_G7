@@ -11,6 +11,7 @@ Full report: `AMS560_Group7_Final_Report_Updated_Dec2026.pdf` (submitted separat
 ## 1. Repository & frozen version
 
 - **Repository:** https://github.com/DanielHCheung/AMS560_G7 (currently private — instructor access must be granted separately; see note at bottom of this section).
+- **Dataset:** https://drive.google.com/drive/folders/1_nF-fgCRXW0hCudxcc3NCenfz6f04trM?usp=sharing
 - **Branches:**
   - `main` — the complete system as of merge commit `85df2ce`: data pipeline, original 600-row gold annotation set, TF-IDF/DistilBERT baseline classifier, PostgreSQL + Neo4j implementations, FastAPI/browser interface, **plus** the critique-focused NLP expansion (400 new AI-assisted annotations), the deterministic ancestry tie-breaker migration, and the controlled original-vs-expanded PostgreSQL comparison described in report Sections 5.1, 6.3, and 8.5. `feature/nlp-critique-v2` (the branch this work was developed on) was merged into `main` with zero conflicts — a fresh clone of `main` alone now has everything.
 - **Frozen commit for grading:** record `git rev-parse HEAD` on `main` at submission time and cite that hash as the frozen version. (This repository snapshot was exported/inspected without a single tagged release; see Appendix B of the report, "Known Repository Gaps.")
