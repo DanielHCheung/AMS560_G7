@@ -2,7 +2,7 @@
 
 Context-aware retraction ancestry tracker for biomedical literature. Given a DOI, RetractGraph returns retracted papers reachable within one or two citation hops, in two modes: **Mode 1 (graph-only)** returns every reachable retracted ancestor; **Mode 2 (context-aware)** additionally removes a path if the NLP classifier predicts the connecting citation is a *Critique*.
 
-Full report: `AMS560_Group7_Final_Report_Updated_Dec2026.pdf` (submitted separately). This README documents the implementation itself, per the course's mandatory GitHub documentation requirement.
+Full report: `AMS 560 Group 7 RetractGraph Final Report_v1.3d.pdf` (submitted separately). This README documents the implementation itself, per the course's mandatory GitHub documentation requirement.
 
 **Team:** Meet Brahmbhatt (database + optimization), Daniel Cheung (data pipeline), Mahin Roddur (annotation), Matthew Tranquada (NLP/annotation guide), Zijun Wei (web interface).
 
@@ -127,7 +127,7 @@ For the full deterministic-ancestry, original-vs-expanded database comparison (r
 | Annotation / classifier (gold set, TF-IDF/DistilBERT, critique-v2 expansion) | Matthew Tranquada / Mahin Roddur (NLP-annotation team) | `annotation/gold_set_600_adjudication_summary.md`, `reports/annotation_and_classifier_development_report.md`, holdout + targeted-test metrics in report §8.2 |
 | Database (PostgreSQL + Neo4j schema, optimization, benchmarking, deterministic ancestry migration) | Meet Brahmbhatt | `db/README.md`, `db/SESSION_NOTES.md`, `db/postgres/benchmark_log.csv`, `reports/db_report_section.md` |
 | Web interface (FastAPI backend, browser UI, mode toggle, evidence panel, PDF export) | Zijun Wei | `web/README.md`, `reports/web_interface_report_section.md`, sample-mode smoke test above |
-| Data pipeline (Semantic Scholar acquisition, DOI normalization, CSV export) | Daniel Cheung (shared with team) | `data/pipeline.py`, `data/scan_pipeline.py`; frozen export itself is external (see §1) |
+| Data pipeline (Semantic Scholar acquisition, DOI normalization, CSV export) | Daniel Cheung | `data/pipeline.py`, `data/scan_pipeline.py`; frozen export itself is external (see §1) |
 | Presentation / report assembly | AMS 560 Group 7 (shared) | `reports/`, final report PDF |
 
 Each component's committed README (`db/README.md`, `nlp/README.md`, `annotation/README.md`, `web/README.md`) and, for the critique-v2 branch, `REPRODUCE.md` and `CRITIQUE_V2_RESULTS.md`, are the authoritative detailed instructions — this file is the single entry point the course asks for, not a replacement for them.
